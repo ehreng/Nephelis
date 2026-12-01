@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-24T00:00:00.000Z",
-  "mission_phase": "EARLY — CONCEPT + DOCS",
-  "overall_status": "PRE-HARDWARE",
+  "updated_at": "2026-12-01T05:21:01.350Z",
+  "mission_phase": "PRE-HARDWARE",
+  "overall_status": "SYSTEMS NOMINAL",
   "systems": [
     {
       "id": "power",
@@ -14,21 +14,21 @@
       "id": "comms",
       "label": "COMMS",
       "status": "dev",
-      "value": "3U RELAY",
+      "value": "SPEC",
       "detail": "UHF → 3U CubeSat → X-band Earth. Typical ~2 MB/day. Architecture estimate."
     },
     {
       "id": "balloon",
       "label": "AEROSTAT",
       "status": "dev",
-      "value": "TRADE",
+      "value": "PLANNED",
       "detail": "Gate 0 film order written; US delivery address still open; acid tests next"
     },
     {
       "id": "avionics",
       "label": "AVIONICS",
       "status": "dev",
-      "value": "TBD",
+      "value": "SPEC",
       "detail": "Rad-tolerant stack in trade; flight board ahead"
     },
     {
@@ -41,8 +41,8 @@
     {
       "id": "funding",
       "label": "FUNDING",
-      "status": "attention",
-      "value": "SETUP",
+      "status": "dev",
+      "value": "PLANNED",
       "detail": "Crowdfund rails incomplete; $500k is the all-in flight-stack target"
     }
   ]

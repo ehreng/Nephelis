@@ -75,7 +75,7 @@ Sponsor logos remain on the translucent upper envelope in light gray/white techn
 - At least one named advisor or contributor with entry-system or balloon-flight experience. None listed with permission as of this brief.
 - Public technical baseline (CONOPS, requirements, mass budget, risk register) that an external engineer can review. Drafts exist; visual lock and this brief sit on top.
 
-Founder review is asynchronous during U.S. Army training. Execution loops must not wait on a same-week founder answer.
+Founder review is asynchronous. Execution loops must not wait on a same-week founder answer.
 
 ---
 

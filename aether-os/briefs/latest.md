@@ -2,7 +2,7 @@
 
 > **AETHER OS** · Mission Loop  
 > Generated: `2026-11-24` · Agent: Grok Build  
-> Founder oversight: Ehren Goossens (Founder Emeritus) — Basic Combat Training complete; Advanced Individual Training in progress. Review is asynchronous. Do not block the loop on a same-week answer.
+> Founder oversight: Ehren Goossens (Founder Emeritus). Review is asynchronous. Do not block the loop on a same-week answer.
 
 ---
 

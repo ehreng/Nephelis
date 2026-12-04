@@ -6,7 +6,7 @@
 **Brief:** `docs/practical-requirements-brief.md` §6.4  
 **Visual lab:** `/preview/visuals`
 
-Founder review is asynchronous during U.S. Army training. Dates below are program targets from `timeline.json` / `mission-control.json` / `tasks.json`, not commitments.
+Founder review is asynchronous. Dates below are program targets from `timeline.json` / `mission-control.json` / `tasks.json`, not commitments.
 
 ---
 

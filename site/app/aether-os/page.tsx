@@ -45,8 +45,7 @@ export default function AetherOsPage() {
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
             An AI-coordinated, adaptive, recursive operating system for Cloudseeker — detect needs,
             plan work, execute or assign, verify outcomes, and improve itself. Built for distributed
-            humans + agents. Founder Emeritus oversight on high-stakes decisions. Review is
-            asynchronous during U.S. Army training.
+            humans + agents. Founder Emeritus oversight on high-stakes decisions. Review is asynchronous.
           </p>
           <div className="mt-8 flex flex-wrap gap-3 font-mono text-xs uppercase tracking-wider">
             <a
@@ -140,8 +139,7 @@ export default function AetherOsPage() {
             Available now
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55">
-            Pre-hardware. Public numbers live in git. Founder review is asynchronous during U.S.
-            Army training — keep working.
+            Pre-hardware. Public numbers live in git. Founder review is asynchronous — keep working.
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
@@ -250,8 +248,8 @@ export default function AetherOsPage() {
 
       <section className="border-t border-white/10 py-12">
         <div className="mx-auto max-w-4xl px-4 font-mono text-xs text-white/40 sm:px-6 lg:px-8">
-          Founder Emeritus / Strategic Oversight: Ehren Goossens · In U.S. Army training; review is
-          asynchronous · Daily management offloaded to the Agent + system · For continuation.
+          Founder Emeritus / Strategic Oversight: Ehren Goossens · Review is asynchronous · Daily
+          management offloaded to the Agent + system · For continuation.
         </div>
       </section>
     </div>

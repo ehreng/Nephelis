@@ -53,7 +53,7 @@ const xPost = [
 const linkedIn = [
   `Mission pulse from Nephelis Industries (Project AETHER).`,
   ``,
-  `We're building a lean aerostat probe for Venus's habitable cloud layer — launch window in the 2030s.`,
+  `We're building a lean aerostat probe for Venus's habitable cloud layer — ambitious 2029 transfer window class, not locked.`,
   ``,
   `This week's focus:`,
   ...bulletP0.map((b) => `• ${b}`),

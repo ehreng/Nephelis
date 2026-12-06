@@ -1,6 +1,6 @@
 # Nephelis Industries
 
-**Project AETHER**: A super-pressure balloon probe targeting Venus's habitable cloud layer. Launch window **2030s**.
+**Project AETHER**: A super-pressure balloon probe targeting Venus's habitable cloud layer. Ambitious Venus transfer window class: **2029** (not locked; backup 2030–31). $500k all-in.
 
 This repository is the **public site + mission ops toolchain** for Nephelis Industries — built so humans and AI agents can advance the mission through structured data, automation loops, and reviewable PRs.
 
@@ -29,7 +29,7 @@ nephelis/
 │   └── content/data/      # Source of truth (specs, risks, tasks, …)
 ├── research/              # Knowledge base (science, competitors, digests)
 ├── automation/            # Scripts, prompts, social drafts
-├── decks/                 # Generated metrics + press kit
+├── decks/                 # Site deck (PDF) + generated metrics + press kit
 ├── docs/                  # Architecture + runbooks
 └── assets/                # Visuals / media
 ```

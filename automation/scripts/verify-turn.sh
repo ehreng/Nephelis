@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
 # verify-turn.sh — deterministic gate for a Grok / Gemini Carbon flywheel turn.
 #
-# Usage: automation/scripts/verify-turn.sh [BASE [HEAD]]
+# Usage: automation/scripts/verify-turn.sh [--allow-dirty] [BASE [HEAD]]
 #   BASE  comparison base (default: main)
 #   HEAD  comparison head (default: HEAD); pass flywheel/builder (or any ref) when needed
+#   --allow-dirty  run even if the working tree has uncommitted changes (CI then
+#                  includes those changes; a warning is printed)
+#
+# Diffs are taken from the merge-base of BASE and HEAD (BASE...HEAD), so a branch
+# that is behind BASE is not blamed for commits that landed on BASE afterwards.
+#
+# Site CI runs against the checked-out working tree. If HEAD names a commit other
+# than the checked-out one, or the working tree is dirty, the script exits 2
+# instead of reporting a verdict for code it did not actually test.
 #
 # Gates:
 #   1. Protected-path guard
@@ -17,8 +26,20 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
-BASE="${1:-main}"
-HEAD="${2:-HEAD}"
+ALLOW_DIRTY=false
+positional=()
+for arg in "$@"; do
+  case "$arg" in
+    --allow-dirty) ALLOW_DIRTY=true ;;
+    *) positional+=("$arg") ;;
+  esac
+done
+if (( ${#positional[@]} > 2 )); then
+  echo "ERROR: too many arguments (usage: verify-turn.sh [--allow-dirty] [BASE [HEAD]])" >&2
+  exit 2
+fi
+BASE="${positional[0]:-main}"
+HEAD="${positional[1]:-HEAD}"
 SCRIPT_PATH="automation/scripts/verify-turn.sh"
 
 PROTECTED_RE='^\.github/|^AGENTS\.md$|pnpm-lock\.yaml$|package-lock\.json$|yarn\.lock$|(^|/)\.env(\.|$)'
@@ -37,15 +58,42 @@ git rev-parse --verify "$HEAD" >/dev/null 2>&1 || die_ref "$HEAD"
 
 BASE_SHA="$(git rev-parse "$BASE")"
 HEAD_SHA="$(git rev-parse "$HEAD")"
+# "HEAD^{commit}" is the checked-out commit; the bare name avoids clashing with the $HEAD argument.
+CHECKED_OUT_SHA="$(git rev-parse 'HEAD^{commit}')"
+
+if ! MERGE_BASE="$(git merge-base "$BASE_SHA" "$HEAD_SHA")"; then
+  echo "ERROR: no merge-base between $BASE and $HEAD (unrelated histories?)" >&2
+  exit 2
+fi
+
+if [[ "$HEAD_SHA" != "$CHECKED_OUT_SHA" ]]; then
+  echo "ERROR: requested head $HEAD ($HEAD_SHA) is not the checked-out commit ($CHECKED_OUT_SHA)." >&2
+  echo "Site CI runs on the working tree, so check out $HEAD first (e.g. git checkout $HEAD) and re-run." >&2
+  exit 2
+fi
+
+DIRTY_NOTE=""
+if [[ -n "$(git status --porcelain)" ]]; then
+  if [[ "$ALLOW_DIRTY" == "true" ]]; then
+    echo "WARNING: working tree has uncommitted changes; site CI will include them (--allow-dirty)." >&2
+    DIRTY_NOTE=" Working tree was dirty; CI included uncommitted changes."
+  else
+    echo "ERROR: working tree has uncommitted changes, so site CI would not test commit $HEAD_SHA exactly." >&2
+    echo "Commit or stash them, or re-run with --allow-dirty to verify the working tree anyway." >&2
+    git status --short >&2
+    exit 2
+  fi
+fi
 
 echo "======== VERIFY TURN ========"
 echo "Repo: $ROOT"
 echo "Base: $BASE ($BASE_SHA)"
 echo "Head: $HEAD ($HEAD_SHA)"
+echo "Merge-base: $MERGE_BASE"
 echo
 
-echo "--- Diff stat ($BASE..$HEAD) ---"
-git diff --stat "$BASE..$HEAD"
+echo "--- Diff stat (merge-base $MERGE_BASE..$HEAD) ---"
+git diff --stat "$MERGE_BASE..$HEAD_SHA"
 echo
 
 echo "--- Protected paths ---"
@@ -55,7 +103,7 @@ while IFS= read -r file; do
   if printf '%s\n' "$file" | grep -Eq "$PROTECTED_RE"; then
     protected_hits+=("$file")
   fi
-done < <(git diff --name-only "$BASE..$HEAD")
+done < <(git diff --name-only "$MERGE_BASE..$HEAD_SHA")
 
 if ((${#protected_hits[@]})); then
   echo "FAIL: protected path(s) changed:"
@@ -91,7 +139,7 @@ while IFS= read -r line; do
       claim_hits+=("$loc: $content")
     fi
   fi
-done < <(git diff "$BASE..$HEAD" -- . ":!${SCRIPT_PATH}")
+done < <(git diff "$MERGE_BASE..$HEAD_SHA" -- . ":!${SCRIPT_PATH}")
 
 if ((${#claim_hits[@]})); then
   echo "FAIL: banned claim / secret drift in added lines:"
@@ -131,7 +179,7 @@ if ((${#blocking_issues[@]})) || ((${#physics_or_claim_violations[@]})); then
   review_summary="Deterministic gates failed. See blocking_issues and physics_or_claim_violations."
 else
   approved=true
-  review_summary="All deterministic gates passed (protected paths, claim guardrails, site CI)."
+  review_summary="All deterministic gates passed (protected paths, claim guardrails, site CI).$DIRTY_NOTE"
 fi
 
 echo "======= VERDICT ======="

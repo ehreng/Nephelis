@@ -48,7 +48,7 @@ Scaling received Pt/N0 by 1/d² and turning margin above the 3 dB threshold into
 
 Figure 5-5 in [C1] shows the same thing: the 8 kbps HGA → 34 m boresight margin falls through the 3 dB threshold at about 0.85–0.9 AU.
 
-The 70 m advantage is 74.3 − 68.3 = 6.0 dB in [C1], a factor of ~5 in rate (current DSN values: 70 m 74.19–74.66 dBi [C4]; 34 m BWG ~68.2 dBi [C5]). **The JSON's typical 8 kbps at ~1 AU is the 70 m figure, not the 34 m figure.**
+The 70 m gain advantage is 74.3 − 68.3 = 6.0 dB in [C1] (about 4× in rate); the factor of ~5 in rate comes from the ~7.0 dB Pt/N0 (G/T) advantage of the 70 m over the 34 m in Table 5-4 (45.2 vs 38.2 dB-Hz at 1.07 AU), which also reflects the 70 m's lower system noise temperature (current DSN values: 70 m 74.19–74.66 dBi [C4]; 34 m BWG ~68.2 dBi [C5]). **The JSON's typical 8 kbps at ~1 AU is the 70 m figure, not the 34 m figure.**
 
 Daily volume at the JSON's own pass minutes, using the 34 m ceiling:
 
@@ -77,7 +77,7 @@ End-to-end daily return is the smaller of the UHF hop and the Earth downlink:
 | Far | 0.3 | 1.44 | 0.16 | **0.16** | 0.83 | **0.83** |
 
 - At close range the UHF hop caps the return at ~1.44 MB/day, about **6.7× below** the JSON's 9.6 MB/day, whatever the Earth antenna.
-- Separately, the highest downlink rate MarCO's Iris supported was **16 kbps** [C1 rate table]. 32 kbps at close range is a link-margin possibility on 34 m, but it is above the flown radio's top rate.
+- Separately, the highest downlink rate MarCO's Iris flew was **16 kbps** [C1 rate table, Turbo-1/3]. 32 kbps at close range is a link-margin possibility on 34 m, but it is above the flown radio's top rate.
 - Science day (health 0.05 + met 0.15 + chemistry 1.2 = **1.40 MB**) needs ~62 min of 34 m downlink at 1.0 AU, or ~12 min on 70 m. It also needs the UHF hop raised above 1.40 MB/day (more contacts, longer contacts, or a higher UHF rate).
 
 ## 5. Finding 3: the VEGA heritage line is wrong

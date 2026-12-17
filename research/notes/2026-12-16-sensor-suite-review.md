@@ -55,10 +55,12 @@ Float-day science average (`Σ power_w × duty_float_day`, duties unchanged):
 
 | Case | Science avg W | Float-day bus avg W (baseline 8.04) |
 |------|--------------:|-----------------------------------:|
-| Baseline v0 | 3.04 | 8.04 |
-| AFN at 40 W | 12.04 | 17.04 |
-| AFN 40 W + ORIGIN 36 W | 14.28 | 19.28 |
-| AFN 40 W, AFN duty cut to 8% | 5.24 | 10.24 |
+| Baseline v0 | 2.94 | 8.04 |
+| AFN at 40 W | 11.94 | 17.04 |
+| AFN 40 W + ORIGIN 36 W | 14.18 | 19.28 |
+| AFN 40 W, AFN duty cut to 8% | 5.14 | 10.24 |
+
+*Note:* Summing the six instruments in `sensor-suite.json` (`1.00 + 0.70 + 0.64 + 0.40 + 0.10 + 0.10`) gives **2.94 W**, whereas `sensor-suite.json`'s stored `derived.science_avg_w_float_day` is `3.04` (a 0.10 W gap). `power-budget.json`'s float-day bus baseline (`8.04 W`) already sums the individual science lines to `2.94 W` plus `5.10 W` non-science loads, so the bus column is unchanged.
 
 Power v1 closes the dayside at ~14 W average generation against ~12 W needed (load + night recharge), with "thin margin" (`docs/power-budget-v1.md`). **With the published AFN operating power the float-day budget does not close** unless AFN duty drops to roughly 8% or less, thermal stabilization is redesigned, or generation grows. This is the main engineering finding.
 

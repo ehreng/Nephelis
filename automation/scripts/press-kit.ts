@@ -42,7 +42,7 @@ _Auto-generated ${generated} from mission data. Re-run: \`npx tsx automation/scr
 
 ## Boilerplate (short)
 
-**Nephelis Industries** is building **Project AETHER** (Cloudseeker): a low-cost, crowd-supported super-pressure balloon probe targeting the ~${mass.target_float_altitude_km} km habitable cloud layer of Venus. ${mc.launch_target}.
+**Nephelis Industries** is building **Project AETHER** (Cloudseeker): a low-cost, crowd-supported super-pressure balloon probe targeting the ~${mass.target_float_altitude_km} km habitable cloud layer of Venus. ${mc.launch_target.charAt(0).toUpperCase()}${mc.launch_target.slice(1)}.
 
 ## Boilerplate (medium)
 
@@ -88,7 +88,7 @@ ${timeline.map((t) => `- **${t.year}** (${t.status}): ${t.event}`).join('\n')}
 
 ## Suggested headlines (for partners / media)
 
-1. Private Venus cloud probe aims for the 2030s — open collaboration on the float
+1. Private Venus cloud probe plans a 30–90 day float at 50–55 km on a $500k all-in budget — open collaboration, public roadmap
 2. Why the clouds of Venus may beat Mars for long-term human physiology
 3. Open-source mission ops: humans + AI agents building in public
 

@@ -146,7 +146,7 @@ Funding push · Partnership outreach · Technical simulation · Crisis / pivot r
 - Reviews major decisions and high-impact contributions
 - Can override or pause any loop
 - Daily management offloaded to Agent + system
-- Through Army training, review is asynchronous. Do not block a loop on a same-week answer.
+- Review is asynchronous. Do not block a loop on a same-week answer.
 
 Designed to minimize conflict-of-interest issues with military service while preserving founder status.
 
@@ -175,6 +175,9 @@ Designed to minimize conflict-of-interest issues with military service while pre
 | Daily Mission Loop | `automation/scripts/daily-mission.ts` · `evolve.ts daily` |
 | Contribution log | `aether-os/CONTRIBUTIONS.md` |
 | Loop registry | `aether-os/loops/registry.json` |
+| Agent team + RSI | `docs/agent-team-rsi.md` · `aether-os/team/` · `/aether-team` |
+| Flywheel (Gemini builder + Grok critic) | `automation/scripts/flywheel-sync.ts` · `.github/workflows/nephelis-flywheel.yml` (PR-only) |
+| Ask Grok helper | `automation/scripts/ask-grok.ts` |
 | Mission briefs | `aether-os/briefs/YYYY-MM-DD.md` |
 | Progress log | `aether-os/PROGRESS.md` |
 | Newsletter | Platform TBD (Beehiiv preferred); draft path `aether-os/newsletter/` |
@@ -198,11 +201,25 @@ Hand this document + `AGENTS.md` to any future agent session.
 
 ```bash
 # Start of session checklist
-1. Read docs/AETHER_OS_Architecture_v1.md
-2. Read AGENTS.md + aether-os/loops/registry.json
+1. Read docs/AETHER_OS_Architecture_v1.md + docs/agent-team-rsi.md
+2. Read AGENTS.md + aether-os/loops/registry.json + aether-os/team/lessons.json
 3. Run: npx tsx automation/scripts/evolve.ts daily
-4. Open issues from brief if claimable
-5. Log verification in aether-os/CONTRIBUTIONS.md
+4. For multi-agent work: /aether-team or evolve.ts team -- start
+5. Open issues from brief if claimable
+6. Log verification in aether-os/CONTRIBUTIONS.md
 ```
+
+## 10. GROK-LED AGENT TEAM + RSI
+
+Grok remains the Persistent Mission Agent. Other runtimes join as teammates. Every team run ends in an RSI lesson.
+
+- Architecture: [`docs/agent-team-rsi.md`](./agent-team-rsi.md)
+- Runtime: `aether-os/team/`
+- Gemini join: repo-root `GEMINI.md` + `handoff.md`
+- Grok entry: `/aether-team` or `npx tsx automation/scripts/evolve.ts team -- start "<objective>"`
+- Flywheel: Gemini builder + Grok critic, PR-only (`.github/workflows/nephelis-flywheel.yml`)
+- Session helper: `npx tsx automation/scripts/ask-grok.ts "question"`
+
+Ehren can still pause or override. Do not block a team run on a same-week founder answer.
 
 **AETHER OS is designed to keep evolving.**

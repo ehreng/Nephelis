@@ -144,7 +144,7 @@ export default function NephelisHome() {
                 >
                   GitHub
                 </a>{' '}
-                and the volunteer form. Founder review is asynchronous during U.S. Army training.
+                and the volunteer form. Founder review is asynchronous.
                 Open an issue or use the form and keep working.
               </p>
 
@@ -717,7 +717,7 @@ export default function NephelisHome() {
           </div>
 
           <div className="text-center mt-8 text-xs text-foreground/50 font-mono">
-            Or email <a href="mailto:ehren@nephelisindustries.com" className="text-venus hover:underline">ehren@nephelisindustries.com</a> for partnership. Mail is read when training allows.
+            Or email <a href="mailto:ehren@nephelisindustries.com" className="text-venus hover:underline">ehren@nephelisindustries.com</a> for partnership.
           </div>
         </div>
       </section>

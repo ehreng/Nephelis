@@ -18,7 +18,7 @@
 - Draft CONOPS, requirements, practical brief, visual bible, ground-test sequence, materials protocol, risk list
 - Structured mission data in git (`site/content/data/`)
 - AETHER OS: briefs, L1–L3 contribution model, GitHub as SSOT, public resource index at `/aether-os`
-- Founder: Ehren Goossens (Founder Emeritus / Strategic Oversight), in U.S. Army training. Basic Combat Training is complete. Advanced Individual Training is in progress. Review is asynchronous.
+- Founder: Ehren Goossens (Founder Emeritus / Strategic Oversight). Review is asynchronous.
 
 ## What is not yet
 

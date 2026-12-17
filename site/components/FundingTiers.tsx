@@ -295,7 +295,7 @@ export default function FundingTiers() {
               </form>
             ) : (
               <div className="py-6 text-center text-sm text-venus">
-                Interest received. Queued for {form.email}. A reply waits on training.
+                Interest received. Queued for {form.email}.
               </div>
             )}
           </div>

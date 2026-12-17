@@ -16,9 +16,9 @@ Boilerplate facts: `decks/press-kit.md` · site: https://www.nephelisindustries.
 ```
 Hi [Name],
 
-I'm Ehren Goossens, co-founder of Nephelis Industries. We're building Project AETHER
+I'm Ehren Goossens, Founder Emeritus of Nephelis Industries. We're building Project AETHER
 (Cloudseeker): a lean super-pressure balloon probe aimed at Venus's ~55 km cloud layer,
-with a target launch window in the 2030s.
+with an ambitious 2029 transfer-window class (not locked; backup 2030–31).
 
 We're looking for a science/instrument partner—ideally mass spectrometry, nephelometry,
 or compact meteorology—who might contribute a sensor path, student involvement, or a
@@ -164,7 +164,7 @@ https://www.nephelisindustries.com
 Hi [Name],
 
 I'm building a lean private Venus cloud-layer balloon probe (Project AETHER) with a
-2030s launch window. I'd value informal advice from someone with [structures / entry /
+ambitious 2029-class launch window (not locked). I'd value informal advice from someone with [structures / entry /
 planetary science] experience—on the order of a few hours per quarter, not a board seat.
 
 Would you be open to a 30-minute call? No pressure if timing is bad.

@@ -117,9 +117,10 @@ ${openRisks
 ## Pitch talking points
 
 1. Venus cloud layer is the most Earth-like environment off-Earth (pressure/temp/gravity).
-2. Lean private probe: crowdfund + partners vs multi-$M class missions.
-3. Platform is habitation-relevant (aerostat), not only flyby science.
-4. Public, data-driven roadmap + open collaboration (humans + AI agents).
+2. $500k all-in: a ~400 kg COTS-heavy, rideshare-class stack, from first film tests through a Venus float.
+3. The open measurement is time on station: a 30–90 day float at 50–55 km vs VLF ~5 min, DAVINCI ~1 h, VEGA ~46 h.
+4. Program gates 0–8 with KPIs and spend; hardware starts at Gates 0–3 (film acid tests, 1.2 m helium balloon, sensor-bay packet).
+5. Public GitHub roadmap + open collaboration (L1–L3 contributors, humans + AI agents).
 
 ---
 

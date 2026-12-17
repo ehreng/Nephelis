@@ -194,7 +194,7 @@ const brief = `# Daily Mission Brief — ${date}
 
 > **AETHER OS** · Daily Mission Loop  
 > Generated: \`${iso}\` · Agent: Grok Build / \`daily-mission.ts\`  
-> Founder oversight: Ehren Goossens (Founder Emeritus) — in U.S. Army training; review is asynchronous. Override any loop if required.
+> Founder oversight: Ehren Goossens (Founder Emeritus) — review is asynchronous. Override any loop if required.
 
 ---
 

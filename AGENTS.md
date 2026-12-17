@@ -4,7 +4,7 @@ Instructions for AI agents (Grok, Gemini Carbon, CI bots, volunteers using agent
 
 ## Mission
 
-Build and operate **Project AETHER** (Cloudseeker): a lean, private Venus cloud-layer aerostat probe targeting ~55 km, launch window **2030s**, with public crowdfunding and open collaboration.
+Build and operate **Project AETHER** (Cloudseeker): a lean, private Venus cloud-layer aerostat probe targeting ~55 km, ambitious transfer window class **2029** (not locked; backup 2030–31), with public crowdfunding and open collaboration.
 
 **Operating system:** **AETHER OS** — see [`docs/AETHER_OS_Architecture_v1.md`](./docs/AETHER_OS_Architecture_v1.md).
 
@@ -107,6 +107,20 @@ cd site && pnpm validate:content && pnpm check:mass
 - `docs/gate0-film-rfq.md`
 - `docs/gate2-he-float-bom.md`
 - `automation/prompts/visual-brief.md`
+
+## Agent team + RSI
+
+Grok is lead. Gemini and humans are teammates. Recursive self-improvement is a required last phase.
+
+- Architecture: [`docs/agent-team-rsi.md`](./docs/agent-team-rsi.md)
+- Protocol: [`aether-os/team/protocol.md`](./aether-os/team/protocol.md)
+- Gemini: [`GEMINI.md`](./GEMINI.md)
+- Start a run: `npx tsx automation/scripts/evolve.ts team -- start "<objective>"`
+- Inside Grok: `/aether-team`
+
+One owner per file. Write a lesson to `aether-os/team/lessons.json` before calling the run done.
+
+Collaboration layers (stack, do not exclusive-pick): async handoff, GitHub flywheel (PR-only), `ask-grok.ts` session helper. Flywheel self-check: `pnpm --dir automation self-check` (offline-safe; uses local tsx). Typecheck: `pnpm --dir automation typecheck`. Ask Grok: `npx tsx automation/scripts/ask-grok.ts "question"`.
 
 ## Secrets
 

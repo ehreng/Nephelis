@@ -4,7 +4,7 @@
 **Date:** 2026-11-24  
 **SSOT for sequence:** this file + `docs/ground-test-sequence.md`  
 **Public milestones:** `site/content/data/timeline.json`  
-**Founder review:** asynchronous during U.S. Army training. Do not block a gate on a same-week answer.
+**Founder review:** asynchronous. Do not block a gate on a same-week answer.
 
 Unique value is **time at 50–55 km** (30–90 days vs VLF ~5 min / DAVINCI ~1 h / VEGA ~46 h). That lives or dies on the envelope. Site, visual lock, sensor table, power book, and relay sketch are ahead of hardware.
 
@@ -56,7 +56,7 @@ CubeSat hardware is a later comms gate. Gate 3 is a black-bay mockup that emits 
 3. Pay a lab to run C0–C4. Do not improvise concentrated acid.
 4. Decision feeds Gate 1.
 
-**Blocked on:** a human who can receive a package and a lab PO. Ehren in AIT cannot be that person on a same-week cadence.
+**Blocked on:** a human who can receive a package and a lab PO. This is not a same-week founder task.
 
 ### Gate 1 — Film acid tests
 
@@ -120,7 +120,7 @@ Paper (4) then breadboard (5) then partner 3U (6) then entry/inflate (7) then fl
 
 ---
 
-## People while the founder is in AIT
+## Ground team
 
 Minimum 2027 ground team: one operator (part-time), one materials lab (paid), optional balloon seamer, Ehren on async review.
 

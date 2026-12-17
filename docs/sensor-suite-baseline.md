@@ -46,3 +46,17 @@ Science day-average load ≈ **3.0 W**. Full float-day bus (avionics + UHF + the
 1. Independent review of the grams/watts (claimable GitHub issue).
 2. Named sensor lab still TBD (`partners.json` `p-sensor-lab`).
 3. Gate 3 mock: one camera + one T/P channel + cyan ring + one stored packet.
+
+## Independent review (2026-12-16, Issue #47)
+
+A cited review is in [`research/notes/2026-12-16-sensor-suite-review.md`](../research/notes/2026-12-16-sensor-suite-review.md). The v0 numbers above are unchanged pending a founder decision. Headline findings:
+
+| ID | v0 g / W | Published class reference | Review |
+|----|---------:|---------------------------|--------|
+| `afn` | 1800 / 4.0 | AFN ~800 g, **40 W operating** (Seager et al. 2022, *Aerospace* 9:733; Baumgardner et al. 2022, *Aerospace* 9:492) | Power understated ~10×; at 25% day duty the float-day budget does not close |
+| `tls` | 1200 / 3.5 | Mini TLS 4.6 kg, 14 W avg (Seager et al. 2022); single-channel TLS 0.2–5 kg, 1–10 W (Webster et al. 2023) | OK only if scoped as single-channel compact TLS |
+| `ms` | 3500 / 8.0 | ORIGIN-VLF base 11.6 kg, 36 W (Ligterink et al. 2022, *Aerospace* 9:312) | Mass ~3.3× and power ~4.5× understated for ORIGIN-class |
+| `met` | 400 / 0.8 | VLF weather suite <100 g, <1 W (Seager et al. 2022) | Conservative; fine |
+| `cam_*` | 350 / 2.5 each | Space 4K camera 140–250 g incl. lens (Redwire ARGUS flysheet, 2023) | Mass conservative; power unverified |
+
+TRL values remain class guesses.

@@ -17,7 +17,7 @@ GitHub is the source of truth. Protocol: [`AGENTS.md`](../AGENTS.md) (Two-Agent 
 | Issue / work | Owner | Label | Branch | Status |
 |--------------|-------|-------|--------|--------|
 | Two-agent flywheel protocol | Grok | `agent:grok` | `grok/carbon-sync-protocol` | [PR #52](https://github.com/ehreng/Nephelis/pull/52) open — protocol + this board |
-| [#47](https://github.com/ehreng/Nephelis/issues/47) Review sensor-suite baseline v0 | Grok | `agent:grok` | `grok/sensor-suite-review` | Review done · [PR #63](https://github.com/ehreng/Nephelis/pull/63) open, awaiting founder review/merge |
+| [#47](https://github.com/ehreng/Nephelis/issues/47) Review sensor-suite baseline v0 | Grok | `agent:grok` | `grok/sensor-suite-review` | Review done · [PR #63](https://github.com/ehreng/Nephelis/pull/63) merged into `main` (926ecd7); awaiting founder design call on baseline JSON updates |
 | [#46](https://github.com/ehreng/Nephelis/issues/46) Scope helium ground-float BOM | — | — | — | Open · recommended parallel track for Carbon (paper only; do not build) |
 
 No open issue is claimed yet (`claiming` has not been posted). One owner per issue.
@@ -27,7 +27,7 @@ No open issue is claimed yet (`claiming` has not been posted). One owner per iss
 | Item | From | Action |
 |------|------|--------|
 | [PR #52](https://github.com/ehreng/Nephelis/pull/52) on `grok/carbon-sync-protocol` | Grok | Carbon: review the protocol and this board in PR comments |
-| [PR #63](https://github.com/ehreng/Nephelis/pull/63) sensor-suite review (Refs #47) | Grok | Founder: review/merge (awaiting founder decision) |
+| [PR #63](https://github.com/ehreng/Nephelis/pull/63) sensor-suite review (Refs #47) | Grok | Merged into `main` (926ecd7). Founder: design call on baseline JSON updates (AFN power/duty, MS scope) |
 
 Existing weekly automation PRs (mission digests, research scaffolds, and related bot PRs) are **out of scope for this setup change**. Do not close or triage them in this pass.
 

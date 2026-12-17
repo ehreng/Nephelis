@@ -36,7 +36,7 @@ Price tags: **V** = verified catalog price shown on the vendor page. **D** = der
 | [P12] | Eldon James BH4S-4-4PP bulkhead, 1/4 in barb, polypropylene. https://eldonjames.com/product/bh4s-4-4pp/ | **$0.77**, 0.0276 lb (12.5 g) | V |
 | [P13] | Dr.meter PS02 luggage/hanging scale, 50 kg, 10 g graduation. https://drmeter.com/products/luggage-scale | **$9.99** | V |
 | [P14] | Home Depot, GForce digital hanging luggage scale 6025. https://www.homedepot.com/p/GForce-Digital-Hanging-Luggage-Scale-6025/318292449 | **$13.18** | V |
-| [P15] | SparkFun Load Cell 10 kg straight bar (TAL220), https://www.sparkfun.com/sensors/weight/load-cells.html; SparkFun HX711 amplifier, https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html | **$12.95** + **$4.95** | V |
+| [P15] | SparkFun Load Cell 10 kg straight bar (TAL220), https://www.sparkfun.com/sensors/weight/load-cells.html and SparkFun HX711 amplifier, https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html | **$12.95** + **$4.95** | V |
 | [P16] | Test Equipment Depot, Dwyer 1221-8-W/M U-tube manometer, 4-0-4 in w.c. https://www.testequipmentdepot.com/dwyer-1221-8-wm-manometer.html | **$62.31** (list $76.10) | V |
 | [P17] | SISS, SNOOP liquid leak detector. https://www.sisweb.com/gc/accessories-snoop.htm | **$13.49** | V |
 | [P18] | American Plastics, 1 in polyester webbing 4-901, sold by the yard. https://americanplastics.com/products/1-polyester-webbing-4-901 | **$1.62 / yd** | V |
@@ -89,7 +89,7 @@ Gross (static) lift = (ρ_air − ρ_He) × V. Air comes from the ISA pressure a
 | Ø 1.2 m | **0.955 kg** | **0.842 kg** | 0.889 kg | 0.799 kg |
 | Ø 1.5 m | 1.866 kg | 1.644 kg | 1.737 kg | 1.560 kg |
 
-Helium fill mass for Ø 1.2 m is ~153 g at sea level and ~135 g at SLC. At +3 kPa superpressure it is ~158 g and ~140 g. That is **~33 scf at sea level and ~29–30 scf at SLC** (1 scf = 1 ft³ at 70 °F, 1 atm). One fill fits a 40 ft³ rental [P3]. Budget two fills for purging and a re-test, which needs about 60–70 scf, so a 50–80 ft³ rental or two 40 ft³ rentals.
+Helium fill mass for Ø 1.2 m is ~153 g at sea level and ~135 g at SLC. At +3 kPa superpressure it is ~158 g and ~140 g. These +3 kPa figures assume the sphere is held at fixed volume, or is inflated to full size before the extra pressure is added. If it inflates at a constant +3 kPa, the added helium is about 3%, giving ~158 g and ~139 g. The difference is negligible and does not change the scf budget. That is **~33 scf at sea level and ~29–30 scf at SLC** (1 scf = 1 ft³ at 70 °F, 1 atm). One fill fits a 40 ft³ rental [P3]. Budget two fills for purging and a re-test, which needs about 60–70 scf, so a 50–80 ft³ rental or two 40 ft³ rentals.
 
 ### Lift closure, Ø 1.2 m
 
@@ -172,7 +172,7 @@ Baseline Ø 1.2 m, 1 mil FEP. Low / nominal / high are planning cases, not quote
 **Roll-up: low ≈ $840, nominal ≈ $3,280, high ≈ $14,870** (15% contingency included).
 
 Comparison with the 2026-11-24 ROM:
-- Hardware without professional seaming was ~$600–3,700. The cited hardware subtotal is **$728–1,926**, inside that range.
+- Hardware without professional seaming was ~$600–3,700. The cited hardware subtotal is **$728–1,932**, inside that range.
 - With converter seaming was ~$3k–15k. Cited nominal and high are **$3.3k and $14.9k**, consistent.
 - The loaded program range of **$15–60k** (`docs/program-gates.md` Gate 2) still covers a second unit, labour, and travel. Nothing here supports changing it.
 

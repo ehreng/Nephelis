@@ -55,7 +55,7 @@ Two routes keep the typical Earth leg at or above 1.8 MB/day. **Neither preserve
 
 | Route | What changes | Earth leg, typical, MB/day | End-to-end with UHF unchanged | End-to-end with UHF ≥ 1.8 MB/day |
 |-------|--------------|---------------------------:|------------------------------:|---------------------------------:|
-| B1: 70 m-class aperture + 6U relay, JSON passes | Ground segment becomes 70 m class (6–7 dB over 34 m; [C1], [C4], [C5]) | 3.58 | **1.44** | 1.80 |
+| B1: 70 m-class aperture + 6U relay, JSON passes | Ground segment becomes 70 m class (~7.0 dB Pt/N0 (G/T) advantage over 34 m, a ~5× rate factor; antenna gain alone is 6.0 dB, 74.3 vs 68.3 dBi, and the 70 m also has lower system noise temperature; [C1] Table 5-4, [C4], [C5]) | 3.58 | **1.44** | 1.80 |
 | B2: 34 m + 6U relay, longer typical pass | Typical pass 30 → **~78 min/day** [PR #66: ~79] | 1.80 | **1.44** | 1.80 |
 
 Full end-to-end picture for each route:

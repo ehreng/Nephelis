@@ -12,8 +12,8 @@ Every number below was recomputed in Python from the baseline JSON on `main`, th
 
 - PR #74 found that no document states an entry flight-path angle (EFPA) or heatshield diameter, that an aero-only descent leaves the 50–60 km band during a heritage 300 s inflation, that descent speed during inflation sets the undershoot, and that a Flagship-scaled inflation system (~96.87 kg CBE, ~125.51 kg with contingency, for Ø 6.6 m) has no line in the mass budget.
 - **Option A, minimum-change constrained corridor (keep the 150–200 kg entry stack):** EFPA −8.5° to −12°, peak **61.3–104.8 g**; parachute descent **15–20 m/s** at 56 km, ending a 300 s fill at **51.99–50.83 km** (1.99–0.83 km above the 50 km floor); small parachute (Cd·A **4.8–14.2 m²**). The stack stays 150–200 kg only if the inflation system fits in what the 35–45 kg balloon + inflation line leaves after the envelope: **11.33–21.33 kg** on Ø 6.6 m if helium is booked outside that line, and **−1.41 to 8.59 kg** if helium is inside it. That is at most **22.0%** of the Flagship-scaled 96.87 kg. **Mass-closure risk is high** if Flagship-ratio inflation hardware is used.
-- **Option B, recommended balanced heritage-aligned baseline (reconciled entry stack + dedicated jettisonable inflation system):** EFPA −12° to −15°; peak **92.8–101.8 g** at −12° and **118.4–129.8 g** at −15° on the reconciled Ø 6.6 m stack; parachute descent **10–15 m/s** at 56 km, ending at **53.23–51.99 km** (3.23–1.99 km above 50 km). Adds a jettisonable inflation-system line of **96.87 kg CBE** (Ø 6.6 m) or **142.15 kg CBE** (Ø 7.5 m), giving entry stacks of **246.87–296.87 kg** and **292.15–342.15 kg**.
-- **Option C, conservative low-g / slow-fill Flagship-like margin baseline:** EFPA −8.5° to −12°; peak **58.7–64.7 g** at −8.5° and **92.1–100.9 g** at −12° on the Ø 6.6 m stack; parachute descent **5–8 m/s** at 56 km, dropping **1.438–2.247 km** and ending at **54.56–53.75 km** (4.56–3.75 km above 50 km). Books the full Flagship-ratio inflation system with contingency, **125.51 kg** (Ø 6.6 m) or **184.17 kg** (Ø 7.5 m), giving entry stacks of **275.51–325.51 kg** and **334.17–384.17 kg**. Inside a 400 kg wet cap, only **74.49–124.49 kg** (Ø 6.6 m) or **15.83–65.83 kg** (Ø 7.5 m) would remain for the kick stage and propellant.
+- **Option B, recommended balanced heritage-aligned baseline (reconciled entry stack + dedicated jettisonable inflation system):** EFPA −12° to −15°; peak **92.6–101.4 g** at −12° and **118.1–129.4 g** at −15° on the reconciled Ø 6.6 m stack; parachute descent **10–15 m/s** at 56 km, ending at **53.23–51.99 km** (3.23–1.99 km above 50 km). Adds a jettisonable inflation-system line of **96.87 kg CBE** (Ø 6.6 m) or **142.15 kg CBE** (Ø 7.5 m), giving entry stacks of **259.61–309.61 kg** and **310.84–360.84 kg**.
+- **Option C, conservative low-g / slow-fill Flagship-like margin baseline:** EFPA −8.5° to −12°; peak **58.6–64.5 g** at −8.5° and **91.9–100.6 g** at −12° on the Ø 6.6 m stack; parachute descent **5–8 m/s** at 56 km, dropping **1.438–2.247 km** and ending at **54.56–53.75 km** (4.56–3.75 km above 50 km). Books the full Flagship-ratio inflation system with contingency, **125.51 kg** (Ø 6.6 m) or **184.17 kg** (Ø 7.5 m), giving entry stacks of **288.25–338.25 kg** and **352.87–402.87 kg**. Inside a 400 kg wet cap, only **61.75–111.75 kg** (Ø 6.6 m) or **−2.87 to 47.13 kg** (Ø 7.5 m) would remain for the kick stage and propellant.
 
 ## 1. Sources (same six primary sources as PR #74; all returned HTTP 200 again on 2026-12-18)
 
@@ -83,7 +83,7 @@ The small parachute is the mass advantage, but the inflation-window margin is th
 | Ø 6.6 m | 11.33–21.33 kg | −1.41 to 8.59 kg |
 | Ø 7.5 m | 4.43–14.43 kg | −14.26 to −4.26 kg |
 
-So Option A needs a compact inflation architecture (for example high-pressure COPV storage, or a chemical gas generator as conops Phase 5 lists) whose mass is at most 21.33 kg, **22.0%** of the Flagship-scaled 96.87 kg CBE, and only on Ø 6.6 m with helium booked elsewhere. On Ø 7.5 m the line cannot hold envelope + helium at all. **Caveat:** if a Flagship-ratio system is required, the entry stack becomes ~246.87–296.87 kg (Ø 6.6 m, CBE, with helium), and Option A does not close. No compact inflation-system mass is claimed here.
+So Option A needs a compact inflation architecture (for example high-pressure COPV storage, or a chemical gas generator as conops Phase 5 lists) whose mass is at most 21.33 kg, **22.0%** of the Flagship-scaled 96.87 kg CBE, and only on Ø 6.6 m with helium booked elsewhere. On Ø 7.5 m the line cannot hold envelope + helium at all. **Caveat:** if a Flagship-ratio system is required, the entry stack becomes ~259.61–309.61 kg (Ø 6.6 m, CBE, with helium), and Option A does not close. No compact inflation-system mass is claimed here.
 
 **Heatshield.** 50–60 kg is 25.0–40.0% of 150–200 kg, above the Flagship TPS share of 16.4% [E4]; record the shallow-corridor basis (lower peak dynamic pressure) for MASS-3.
 
@@ -91,12 +91,12 @@ So Option A needs a compact inflation architecture (for example high-pressure CO
 
 ## 4. Option B: recommended balanced heritage-aligned baseline (reconciled entry stack + dedicated jettisonable inflation system)
 
-**Entry.** EFPA −12° to −15°, between the Flagship range and the shallow end of heritage. Entry stack reconciled to **246.87–296.87 kg** (Ø 6.6 m) or **292.15–342.15 kg** (Ø 7.5 m), same heatshield Ø 1.2–2.0 m:
+**Entry.** EFPA −12° to −15°, between the Flagship range and the shallow end of heritage. Entry stack reconciled to **259.61–309.61 kg** (Ø 6.6 m) or **310.84–360.84 kg** (Ø 7.5 m), same heatshield Ø 1.2–2.0 m:
 
 | Stack | β | Peak g at −12° | Peak g at −15° | Peak stagnation dynamic pressure, −12° to −15° | Heating index, −12° to −15° |
 |---|---|---|---|---|---|
-| Ø 6.6 m envelope, 246.87–296.87 kg | 74.8–250.0 kg/m² | 92.8–101.8 | 118.4–129.8 | 74.7–290.2 kPa | 2.653e10–5.296e10 |
-| Ø 7.5 m envelope, 292.15–342.15 kg | 88.6–288.1 kg/m² | 91.7–100.5 | 116.7–128.5 | 87.3–329.7 kPa | 2.871e10–5.657e10 |
+| Ø 6.6 m envelope, 259.61–309.61 kg | 78.7–256.5 kg/m² | 92.6–101.4 | 118.1–129.4 | 78.3–297.0 kPa | 2.716e10–5.402e10 |
+| Ø 7.5 m envelope, 310.84–360.84 kg | 94.2–299.7 kg/m² | 91.5–100.1 | 116.3–127.9 | 92.5–341.6 kPa | 2.957e10–5.797e10 |
 
 The heavier stack lowers peak g slightly versus the 150–200 kg stack (96.0–104.8 g at −12°, 122.3–133.9 g at −15°) but raises peak dynamic pressure. Proposed EDI-2 bound: peak ≤ ~130 g.
 
@@ -104,34 +104,33 @@ The heavier stack lowers peak g slightly versus the 150–200 kg stack (96.0–1
 
 | Stack | Descent mass | Cd·A at 10 m/s | Ø at Cd 0.75 / 0.5 | Cd·A at 15 m/s | Ø at Cd 0.75 / 0.5 |
 |---|---|---|---|---|---|
-| Ø 6.6 m envelope | 186.87–246.87 kg | 39.8–52.5 m² | 8.22–9.44 / 10.06–11.57 m | 17.7–23.4 m² | 5.48–6.30 / 6.71–7.71 m |
-| Ø 7.5 m envelope | 232.15–292.15 kg | 49.4–62.2 m² | 9.16–10.27 / 11.22–12.58 m | 22.0–27.6 m² | 6.11–6.85 / 7.48–8.39 m |
+| Ø 6.6 m envelope | 199.61–259.61 kg | 42.5–55.3 m² | 8.49–9.68 / 10.40–11.86 m | 18.9–24.6 m² | 5.66–6.46 / 6.93–7.91 m |
+| Ø 7.5 m envelope | 250.84–310.84 kg | 53.4–66.2 m² | 9.52–10.60 / 11.66–12.98 m | 23.7–29.4 m² | 6.35–7.07 / 7.77–8.65 m |
 
 **Inflation system and mass (MASS-4, MASS-2).** Add a dedicated jettisonable inflation-system line (tanks, manifold, valves, regulators, structure), jettisoned with the parachute after inflation as in the Flagship design [E4], and a helium line:
 
 | Line | Ø 6.6 m | Ø 7.5 m |
 |---|---|---|
-| Baseline entry_probe | 150–200 kg | 150–200 kg |
-| Helium at 55 km | 12.74 kg | 18.69 kg |
+| Baseline entry_probe + helium | 162.74–212.74 kg | 168.69–218.69 kg |
 | Jettisonable inflation system, CBE | 96.87 kg | 142.15 kg |
-| **Reconciled entry stack** | **246.87–296.87 kg** | **292.15–342.15 kg** |
-| Same, with contingency on the inflation system | 275.51–325.51 kg | 334.17–384.17 kg |
-| Within 400 kg wet: left for kick stage + propellant (CBE) | 103.13–153.13 kg | 57.85–107.85 kg |
+| **Reconciled entry stack** | **259.61–309.61 kg** | **310.84–360.84 kg** |
+| Same, with contingency on the inflation system | 288.25–338.25 kg | 352.87–402.87 kg |
+| Within 400 kg wet: left for kick stage + propellant (CBE) | 90.39–140.39 kg | 39.16–89.16 kg |
 
 Because the inflation system is jettisoned, it changes the entry and departure mass (D4) but not the floating mass, provided the jettison is reliable.
 
-**Heatshield.** 50–60 kg is **16.8–24.3%** of the Ø 6.6 m stack and **14.6–20.5%** of the Ø 7.5 m stack, close to the Flagship TPS share of 16.4% [E4]. Record that as the MASS-3 basis, to be confirmed by the entry-corridor study.
+**Heatshield.** 50–60 kg is **16.1–23.1%** of the Ø 6.6 m stack and **13.9–19.3%** of the Ø 7.5 m stack, close to the Flagship TPS share of 16.4% [E4]. Record that as the MASS-3 basis, to be confirmed by the entry-corridor study.
 
 **Power.** Keep 10.5 W average and add a peak pyro/valve actuation allowance on top of it (TBR; energy stays ≤ 4.375 Wh over 25 min, ≤ 1.09% of 400 Wh).
 
 ## 5. Option C: conservative low-g / slow-fill Flagship-like margin baseline
 
-**Entry.** Shallowest safe corridor, EFPA −8.5° to −12°. Entry stack **275.51–325.51 kg** (Ø 6.6 m) or **334.17–384.17 kg** (Ø 7.5 m):
+**Entry.** Shallowest safe corridor, EFPA −8.5° to −12°. Entry stack **288.25–338.25 kg** (Ø 6.6 m) or **352.87–402.87 kg** (Ø 7.5 m):
 
 | Stack | β | Peak g at −8.5° | Peak g at −12° | Peak stagnation dynamic pressure, −8.5° to −12° | Heating index, −8.5° to −12° |
 |---|---|---|---|---|---|
-| Ø 6.6 m envelope, 275.51–325.51 kg | 83.5–274.1 kg/m² | 58.7–64.7 | 92.1–100.9 | 53.0–247.5 kPa | 2.237e10–4.887e10 |
-| Ø 7.5 m envelope, 334.17–384.17 kg | 101.3–323.5 kg/m² | 57.9–63.9 | 90.8–99.6 | 63.5–287.9 kPa | 2.453e10–5.281e10 |
+| Ø 6.6 m envelope, 288.25–338.25 kg | 87.4–280.6 kg/m² | 58.6–64.5 | 91.9–100.6 | 55.3–252.9 kPa | 2.286e10–4.975e10 |
+| Ø 7.5 m envelope, 352.87–402.87 kg | 107.0–335.0 kg/m² | 57.6–63.7 | 90.4–99.3 | 66.8–297.0 kPa | 2.518e10–5.401e10 |
 
 Proposed EDI-2 bound: peak ≤ ~105 g.
 
@@ -139,8 +138,8 @@ Proposed EDI-2 bound: peak ≤ ~105 g.
 
 | Stack | Descent mass | Cd·A at 5 m/s | Ø at Cd 0.75 / 0.5 | Cd·A at 8 m/s | Ø at Cd 0.75 / 0.5 |
 |---|---|---|---|---|---|
-| Ø 6.6 m envelope | 215.51–275.51 kg | 183.5–234.5 m² | 17.65–19.95 / 21.61–24.44 m | 71.7–91.6 m² | 11.03–12.47 / 13.51–15.27 m |
-| Ø 7.5 m envelope | 274.17–334.17 kg | 233.4–284.5 m² | 19.91–21.98 / 24.38–26.92 m | 91.2–111.1 m² | 12.44–13.74 / 15.24–16.82 m |
+| Ø 6.6 m envelope | 228.25–288.25 kg | 194.3–245.4 m² | 18.16–20.41 / 22.24–25.00 m | 75.9–95.9 m² | 11.35–12.76 / 13.90–15.62 m |
+| Ø 7.5 m envelope | 292.87–352.87 kg | 249.3–300.4 m² | 20.57–22.58 / 25.20–27.66 m | 97.4–117.3 m² | 12.86–14.11 / 15.75–17.29 m |
 
 The 5 m/s parachute is much larger than the heatshield and must be packed, deployed, and jettisoned reliably.
 
@@ -150,12 +149,12 @@ The 5 m/s parachute is much larger than the heatshield and must be packed, deplo
 |---|---|---|
 | Baseline entry_probe + helium | 162.74–212.74 kg | 168.69–218.69 kg |
 | Jettisonable inflation system, with contingency | 125.51 kg | 184.17 kg |
-| **Entry stack** | **275.51–325.51 kg** | **334.17–384.17 kg** |
-| Within 400 kg wet: left for kick stage + propellant | 74.49–124.49 kg | 15.83–65.83 kg |
+| **Entry stack** | **288.25–338.25 kg** | **352.87–402.87 kg** |
+| Within 400 kg wet: left for kick stage + propellant | 61.75–111.75 kg | −2.87 to 47.13 kg |
 
-**Launch / rideshare trade-off.** The baseline kick / transfer stage is 330–380 kg wet, so none of B or C fits with it inside 400 kg; C on Ø 7.5 m leaves the least room. Closing C needs a rideshare that delivers the stack to Venus arrival (moving the departure burn to the launcher, as D4 #69 Option A discusses) or a higher wet-mass cap (#69 Option B). Slot availability and cost are not assessed here.
+**Launch / rideshare trade-off.** The baseline kick / transfer stage is 330–380 kg wet, so none of B or C fits with it inside 400 kg; C on Ø 7.5 m leaves the least room: at the top of its band the entry stack alone is 402.87 kg, above the 400 kg wet cap before any kick stage. Closing C needs a rideshare that delivers the stack to Venus arrival (moving the departure burn to the launcher, as D4 #69 Option A discusses) or a higher wet-mass cap (#69 Option B). Slot availability and cost are not assessed here.
 
-**Heatshield.** 50–60 kg is **15.4–21.8%** (Ø 6.6 m) and **13.0–18.0%** (Ø 7.5 m) of the entry stack; record the shallow-corridor basis for MASS-3.
+**Heatshield.** 50–60 kg is **14.8–20.8%** (Ø 6.6 m) and **12.4–17.0%** (Ø 7.5 m) of the entry stack; record the shallow-corridor basis for MASS-3.
 
 **Power.** Keep 10.5 W average; add peak pyro/valve allowance (TBR).
 
@@ -164,15 +163,15 @@ The 5 m/s parachute is much larger than the heatshield and must be packed, deplo
 | | Baseline | **A: constrained corridor, keep 150–200 kg** | **B: reconciled stack + jettisonable inflation system** | **C: low-g / slow-fill Flagship-like** |
 |---|---|---|---|---|
 | EFPA (TRAJ-8) | not stated | −8.5° to −12° | −12° to −15° | −8.5° to −12° |
-| Peak g (EDI-2) | TBD | 61.3–104.8 | 92.8–101.8 (−12°) to 118.4–129.8 (−15°), Ø 6.6 m | 58.7–64.7 (−8.5°) to 92.1–100.9 (−12°), Ø 6.6 m |
-| Peak stagnation dynamic pressure | TBD | 30.1–158.5 kPa | 74.7–290.2 kPa (Ø 6.6 m) | 53.0–247.5 kPa (Ø 6.6 m) |
-| Decelerator (EDI-7) | parachute or aero-only, TBD | parachute, 15–20 m/s at 56 km; Cd·A 4.8–14.2 m² | parachute, 10–15 m/s; Cd·A 17.7–52.5 m² (Ø 6.6 m) | parachute, 5–8 m/s; Cd·A 71.7–234.5 m² (Ø 6.6 m) |
+| Peak g (EDI-2) | TBD | 61.3–104.8 | 92.6–101.4 (−12°) to 118.1–129.4 (−15°), Ø 6.6 m | 58.6–64.5 (−8.5°) to 91.9–100.6 (−12°), Ø 6.6 m |
+| Peak stagnation dynamic pressure | TBD | 30.1–158.5 kPa | 78.3–297.0 kPa (Ø 6.6 m) | 55.3–252.9 kPa (Ø 6.6 m) |
+| Decelerator (EDI-7) | parachute or aero-only, TBD | parachute, 15–20 m/s at 56 km; Cd·A 4.8–14.2 m² | parachute, 10–15 m/s; Cd·A 18.9–55.3 m² (Ø 6.6 m) | parachute, 5–8 m/s; Cd·A 75.9–245.4 m² (Ø 6.6 m) |
 | End of 300 s fill from 56 km (EDI-3) | inflate near 50–60 km | 51.99–50.83 km | 53.23–51.99 km | 54.56–53.75 km |
 | Margin above 50 km | — | 1.99–0.83 km | 3.23–1.99 km | 4.56–3.75 km |
 | Inflation system (MASS-4) | inside 35–45 kg balloon + inflation | compact, ≤ 21.33 kg available (Ø 6.6 m, helium outside line) | 96.87 kg CBE (Ø 6.6 m) / 142.15 kg CBE (Ø 7.5 m), jettisoned | 125.51 kg (Ø 6.6 m) / 184.17 kg (Ø 7.5 m), jettisoned |
-| Entry stack (MASS-2) | 150–200 kg | 150–200 kg | 246.87–296.87 kg / 292.15–342.15 kg | 275.51–325.51 kg / 334.17–384.17 kg |
-| Heatshield share (MASS-3) | 25.0–40.0% | 25.0–40.0% | 16.8–24.3% / 14.6–20.5% | 15.4–21.8% / 13.0–18.0% |
-| Left for kick stage within 400 kg | 200–250 kg | 200–250 kg | 103.13–153.13 kg / 57.85–107.85 kg | 74.49–124.49 kg / 15.83–65.83 kg |
+| Entry stack (MASS-2) | 150–200 kg | 150–200 kg | 259.61–309.61 kg / 310.84–360.84 kg | 288.25–338.25 kg / 352.87–402.87 kg |
+| Heatshield share (MASS-3) | 25.0–40.0% | 25.0–40.0% | 16.1–23.1% / 13.9–19.3% | 14.8–20.8% / 12.4–17.0% |
+| Left for kick stage within 400 kg | 200–250 kg | 200–250 kg | 90.39–140.39 kg / 39.16–89.16 kg | 61.75–111.75 kg / −2.87 to 47.13 kg |
 | Entry + inflate power | 10.5 W average | 10.5 W + peak allowance TBR | 10.5 W + peak allowance TBR | 10.5 W + peak allowance TBR |
 | Main dependency | — | compact inflation system exists; tight corridor; thin window margin | reconciled stack and departure mass accepted by D4 | launcher-delivered arrival or higher wet-mass cap; large parachute |
 
@@ -181,8 +180,8 @@ The 5 m/s parachute is much larger than the heatshield and must be packed, deplo
 | D7 option | D4 mass budget (#68/#69) | D5 power budget (#71/#72) | D6 envelope (#73) |
 |---|---|---|---|
 | **A** | Keeps entry_probe 150–200 kg, so #69 departure-burn results stand only if the compact inflation system fits; otherwise A collapses toward B | No change to float energy; entry + inflate stays ≤ 4.375 Wh | Needs the light end of the envelope mass; on Ø 7.5 m the 35–45 kg line cannot hold the 30.57 kg laminate + 18.69 kg helium |
-| **B** | Entry stack 246.87–296.87 kg (Ø 6.6 m) or 292.15–342.15 kg (Ø 7.5 m) must be carried to arrival; jettisoned inflation system does not change floating mass if jettison succeeds. Pairs naturally with #69 ~Ø 7.5 m only if departure is launcher-delivered | Peak pyro/valve loads added to the 10.5 W entry + inflate mode; battery energy unaffected | Envelope choice sets helium (12.74 / 18.69 kg) and so the inflation-system mass |
-| **C** | Entry stack 275.51–325.51 kg / 334.17–384.17 kg; conflicts with keeping the 330–380 kg kick stage inside 400 kg; needs #69 Option A (launcher delivery) or B (higher cap) | Same as B | Same as B; Ø 7.5 m raises the inflation system to 184.17 kg with contingency |
+| **B** | Entry stack 259.61–309.61 kg (Ø 6.6 m) or 310.84–360.84 kg (Ø 7.5 m) must be carried to arrival; jettisoned inflation system does not change floating mass if jettison succeeds. Pairs naturally with #69 ~Ø 7.5 m only if departure is launcher-delivered | Peak pyro/valve loads added to the 10.5 W entry + inflate mode; battery energy unaffected | Envelope choice sets helium (12.74 / 18.69 kg) and so the inflation-system mass |
+| **C** | Entry stack 288.25–338.25 kg / 352.87–402.87 kg; conflicts with keeping the 330–380 kg kick stage inside 400 kg; needs #69 Option A (launcher delivery) or B (higher cap) | Same as B | Same as B; Ø 7.5 m raises the inflation system to 184.17 kg with contingency |
 
 Comms (PR #66/#67): no option here changes the comms loads; the relay remains a separate vehicle.
 
@@ -195,13 +194,13 @@ Comms (PR #66/#67): no option here changes the comms loads; the relay remains a 
 | 3 | EDI-7 decelerator | parachute or aero-only, TBD | parachute, 15–20 m/s at 56 km | parachute, 10–15 m/s at 56 km | parachute, 5–8 m/s at 56 km |
 | 4 | EDI-3 deploy altitude | inflate near 50–60 km | release ~56 km, 300 s fill, end ≥ 50.83 km | release ~56 km, 300 s fill, end ≥ 51.99 km | release ~56 km, 300 s fill, end ≥ 53.75 km |
 | 5 | MASS-4 balloon + inflation | 35–45 kg | split envelope / helium / compact inflation system | split envelope / helium / jettisonable inflation system 96.87 kg CBE (Ø 6.6 m) or 142.15 kg CBE (Ø 7.5 m) | split envelope / helium / jettisonable inflation system 125.51 kg (Ø 6.6 m) or 184.17 kg (Ø 7.5 m) |
-| 6 | MASS-2 entry dry stack | 150–200 kg | 150–200 kg, conditional on compact inflation | 246.87–296.87 kg (Ø 6.6 m); 292.15–342.15 kg (Ø 7.5 m) | 275.51–325.51 kg (Ø 6.6 m); 334.17–384.17 kg (Ø 7.5 m) |
-| 7 | MASS-3 heatshield | 50–60 kg, TBR | 25.0–40.0% of stack; shallow-corridor basis | 16.8–24.3% / 14.6–20.5% of reconciled stack | 15.4–21.8% / 13.0–18.0% of stack |
+| 6 | MASS-2 entry dry stack | 150–200 kg | 150–200 kg, conditional on compact inflation | 259.61–309.61 kg (Ø 6.6 m); 310.84–360.84 kg (Ø 7.5 m) | 288.25–338.25 kg (Ø 6.6 m); 352.87–402.87 kg (Ø 7.5 m) |
+| 7 | MASS-3 heatshield | 50–60 kg, TBR | 25.0–40.0% of stack; shallow-corridor basis | 16.1–23.1% / 13.9–19.3% of reconciled stack | 14.8–20.8% / 12.4–17.0% of stack |
 | 8 | entry + inflate power | 10.5 W average | add peak actuator/pyro allowance, TBR | add peak pyro/valve allowance, TBR | add peak pyro/valve allowance, TBR |
 
 ## 9. Recommendation (agent view, not a decision)
 
-Option B resolves every PR #74 open item with heritage-like descent speeds and margins, and books the inflation system explicitly, but it moves the entry stack to ~247–297 kg (Ø 6.6 m) and so forces D4 to settle how the stack reaches Venus. Option A keeps the 150–200 kg stack only if an inflation system several times lighter than the Flagship scaling exists, and it accepts a tight corridor and a thin inflation-window margin; it should be kept only if a compact inflation concept is demonstrated. Option C gives the largest margins on loads and inflation altitude, at the cost of the largest entry stack and the least room for a kick stage inside 400 kg. The choice depends on D4 (departure and wet-mass cap) and on whether a compact inflation system can be shown to fit.
+Option B resolves every PR #74 open item with heritage-like descent speeds and margins, and books the inflation system explicitly, but it moves the entry stack to ~260–310 kg (Ø 6.6 m) and so forces D4 to settle how the stack reaches Venus. Option A keeps the 150–200 kg stack only if an inflation system several times lighter than the Flagship scaling exists, and it accepts a tight corridor and a thin inflation-window margin; it should be kept only if a compact inflation concept is demonstrated. Option C gives the largest margins on loads and inflation altitude, at the cost of the largest entry stack and the least room for a kick stage inside 400 kg. The choice depends on D4 (departure and wet-mass cap) and on whether a compact inflation system can be shown to fit.
 
 ## 10. Self-audit checklist
 

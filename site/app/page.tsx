@@ -722,9 +722,34 @@ export default function NephelisHome() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 py-12 text-xs text-center text-foreground/50 font-mono">
-        © {new Date().getFullYear()} Nephelis Industries • Project AETHER • 55 km above Venus • EST 2025
-      </footer>
+      {/* Contact — Anatar-style two-tone headline with hairline trust lines */}
+      <section id="contact" aria-labelledby="contact-heading" className="border-t border-white/10 py-24 bg-void">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="uppercase tracking-[3px] text-xs text-venus/70 mb-4 font-mono">CONTACT</div>
+          <h2 id="contact-heading" className="text-5xl md:text-6xl font-black tracking-[-1px] uppercase leading-[1.05]">
+            <span className="block text-white">Start the</span>
+            <span className="block text-white/40">Conversation.</span>
+          </h2>
+          <p className="mt-6 max-w-xl text-lg text-gray-400">
+            Questions, partnerships, or contributions to Project AETHER — reach out, or{" "}
+            <a href="#contribute" className="text-venus hover:underline">join the open build on GitHub</a>.
+          </p>
+          <a
+            href="mailto:ehren@nephelisindustries.com"
+            className="mt-8 inline-block px-8 py-4 bg-white text-black font-bold font-mono uppercase tracking-wider hover:bg-gray-200 transition-colors"
+          >
+            Email Nephelis
+          </a>
+          <ul className="mt-14 border-t border-white/10 font-mono text-xs uppercase tracking-widest text-gray-400">
+            <li className="border-b border-white/10 py-4">
+              <a href="https://github.com/ehreng/Nephelis" target="_blank" rel="noopener noreferrer" className="hover:text-venus">Open engineering on GitHub</a>
+            </li>
+            <li className="border-b border-white/10 py-4">Ground demonstrators first</li>
+            <li className="border-b border-white/10 py-4">Salt Lake City, Utah</li>
+          </ul>
+        </div>
+      </section>
+
     </div>
   );
 }

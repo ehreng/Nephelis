@@ -93,7 +93,7 @@ Entry stack 150–200 kg kept. Stage sized for the burn from the departure orbit
 | GTO, physical burn | 1.05 km/s | 315 | 221 → 255 kg | 294 → 340 kg | **Yes** |
 | JSON Δv read as burn (task's "2.5 km/s from GTO/HEO") | 2.50 km/s | 290 | 428 → 912 kg | 571 → 1,216 kg | No |
 | JSON Δv read as burn | 2.50 km/s | 315 | 391 → 723 kg | 522 → 964 kg | Only 150 kg, ε 0.10 (391 kg) |
-| LEO | 3.50 km/s | 290 | 703 → 2,673 kg (ε 0.30 infeasible) | 937 → 3,564 kg (ε 0.30 infeasible) | No |
+| LEO | 3.50 km/s | 290 | 703 → 2,673 kg (ε 0.10 → 0.25; ε 0.30 infeasible) | 937 → 3,564 kg (ε 0.10 → 0.25; ε 0.30 infeasible) | No |
 | LEO | 3.50 km/s | 315 | 608 → 4,760 kg | 811 → 6,346 kg | No |
 
 - If the stack departs from **GTO**, the physical perigee burn is ~1.05 km/s, not 2.5 km/s, and the total is **221–358 kg**, inside 400 kg. Raising the cap is then unnecessary; the launcher must deliver to GTO instead of LEO.
@@ -125,11 +125,11 @@ So buoyancy alone does **not** force the entry stack down to 100–120 kg. Wheth
 | C3 ≈ 0 (as Option A) | 0.28–0.50 km/s | 358 → 346 kg (0.28); 328 → 308 kg (0.50) | 362 → 351 kg; 334 → 315 kg |
 | GTO | 1.05 km/s | 263 → 224 kg | 272 → 235 kg |
 | 2.5 km/s burn | 2.50 km/s | 140 → 66 kg | 153 → 83 kg |
-| LEO | 3.50 km/s | 85 → 22 kg (ε 0.30 infeasible) | 99 → 13 kg |
+| LEO | 3.50 km/s | 85 → 22 kg (ε 0.10 → 0.25; ε 0.30 infeasible) | 99 → 13 kg |
 
 - With C3 ≈ 0 or GTO delivery, the buoyancy limit (entry ≤ ~144–156 kg) is the binding one, and the entry stack stays inside or just under the 150–200 kg MASS-2 band.
-- With a **2.5 km/s** onboard burn, the entry stack must be ≤ **66–153 kg**; the **100–120 kg** range in the task fits only for ε ≤ ~0.21 (290 s) or ε ≤ ~0.25 (315 s).
-- With a **LEO** departure, the entry stack must be ≤ **~99 kg** even in the best case, and ≤ 22–57 kg at the JSON's ε 0.21–0.30. A 100–120 kg entry stack does **not** close ≤400 kg from LEO.
+- With a **2.5 km/s** onboard burn, the entry stack must be ≤ **66–153 kg**; a **100 kg** entry fits only for ε ≤ ~0.21 (290 s) or ε ≤ ~0.25 (315 s).
+- With a **LEO** departure, the entry stack must be ≤ **~99 kg** even in the best case, and ≤ ~57 kg at ε 0.21, falling to infeasible / ~13 kg at ε 0.30. A 100–120 kg entry stack does **not** close ≤400 kg from LEO.
 
 **Science / relay trades for Option C.** Cutting floating hardware by 6–41 kg means, for example: descope the gondola structure/thermal/harness; keep the relay at 3U (the relay is a separate vehicle and not part of the floating mass, so a 6U MarCO-class relay from PR #67 affects the rideshare, not buoyancy); and choose science instruments by mass. The sensor-suite review found published science masses of 14.7–18.1 kg if ORIGIN-class LDMS (11.6 kg) is flown, against the 7.6 kg baseline; the MEMS-A aerosol case is 3.44 kg but is a different measurement (elemental ions, not organic mass spectra) [S]. Option C therefore pushes toward the MEMS-A descope or a smaller instrument set if the published ORIGIN mass holds. Battery and ≥30-day lifetime trades are not assessed here.
 

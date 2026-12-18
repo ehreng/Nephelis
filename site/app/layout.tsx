@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
+import SiteFooter from "@/components/SiteFooter";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nephelisindustries.com";
 const GA_MEASUREMENT_ID = "G-0D5C7VZD35";
@@ -124,19 +125,7 @@ export default function RootLayout({
           {children}
         </main>
 
-        <footer className="bg-black border-t border-white/10 py-10 text-xs text-gray-500 font-mono">
-          <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-y-2">
-            <div>
-              <span className="text-white tracking-wider">Nephelis Industries</span>
-              <span className="ml-2 text-gray-600">EST. 2025 // SALT LAKE CITY</span>
-            </div>
-            <div className="flex items-center gap-x-5">
-              <a href="https://x.com/NephelisCo" target="_blank" className="hover:text-venus">X</a>
-              <a href="mailto:ehren@nephelisindustries.com" className="hover:text-venus">Contact</a>
-              <span>© Nephelis Industries {new Date().getFullYear()}</span>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );

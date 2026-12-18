@@ -2,11 +2,11 @@
 
 **Date:** 2026-12-18
 **Author:** Grok (agent). Proposal only; the founder picks, and the founder merges.
-**Builds on:** the power-budget audit in PR #71 (\`research/notes/2026-12-18-power-budget-audit.md\`, branch \`grok/power-budget-audit\`, head \`ce1333f\`), using its corrected solar-relative night.
-**Scope:** decision options for \`site/content/data/power-budget.json\` (v1.0, 2026-11-16) and \`docs/power-budget-v1.md\`, with PWR-1…PWR-5 in \`docs/requirements-baseline-v0.9.md\`. Coupling to D1 sensor suite (PR #63/#64) and D4 mass budget (PR #68/#69).
-**Status:** Options note. **No baseline JSON or doc changed in this PR.** \`site/content/data/power-budget.json\` stays as it is until the founder picks A, B, or C and a later PR applies the choice. This file is deliberately the only change, so it cannot conflict with PR #71 or any other open PR. Architecture estimates only; no cell, battery, panel, or vendor is selected or claimed. No NASA affiliation.
+**Builds on:** the power-budget audit in PR #71 (`research/notes/2026-12-18-power-budget-audit.md`, branch `grok/power-budget-audit`, head `ce1333f`), using its corrected solar-relative night.
+**Scope:** decision options for `site/content/data/power-budget.json` (v1.0, 2026-11-16) and `docs/power-budget-v1.md`, with PWR-1…PWR-5 in `docs/requirements-baseline-v0.9.md`. Coupling to D1 sensor suite (PR #63/#64) and D4 mass budget (PR #68/#69).
+**Status:** Options note. **No baseline JSON or doc changed in this PR.** `site/content/data/power-budget.json` stays as it is until the founder picks A, B, or C and a later PR applies the choice. This file is deliberately the only change, so it cannot conflict with PR #71 or any other open PR. Architecture estimates only; no cell, battery, panel, or vendor is selected or claimed. No NASA affiliation.
 
-Every number below was recomputed in Python from \`power-budget.json\` and \`sensor-suite.json\` on \`main\` and from the PR #71 inputs (scripts kept on the agent box under \`/workspace/powerbudget-v1/\`).
+Every number below was independently recomputed in Python from `power-budget.json` and `sensor-suite.json` on `main` and from the PR #71 inputs.
 
 ## 0. Executive summary
 
@@ -27,12 +27,12 @@ Every number below was recomputed in Python from \`power-budget.json\` and \`sen
 | [P6] | VIRA low-latitude table (mirror). https://dennou-k.gfd-dennou.org/library/dcrtm/related-data/Venus/VIRA1.txt | 55 km: 302.3 K (~29 °C) |
 | [P7] | NASA, *State-of-the-Art of Small Spacecraft Technology*, NASA/TP-20250000142, Table 3-4. https://ntrs.nasa.gov/api/citations/20250000142/downloads/SOA%202025_Final.pdf | Flown 18650 cells **191 Wh/kg** (LG B3, MarCO) |
 | [P8] | EaglePicher LP33099 60 Ah aerospace cell datasheet. https://eaglepicher.com/sites/default/files/LP33099%2060Ah%20Space%20Cell%20%200325_0.pdf | **150 Wh/kg**, >2000 cycles at 100% DOD (20 °C) |
-| [S] | Sensor-suite review, PR #63/#64, \`research/notes/2026-12-16-sensor-suite-review.md\` on \`main\` | AFN ~40 W operating; ORIGIN 36 W; MEMS-A 1 W; mini TLS 14 W average |
-| [M] | Mass-budget options, PR #69, \`research/notes/2026-12-17-mass-budget-v1-options.md\` | Ø 6.6 m: ≥30% margin at 55 km needs floating hardware ≤ 93.9 kg vs 100–135 kg band; Ø ~7.5 m for the top of the band |
+| [S] | Sensor-suite review, PR #63/#64, `research/notes/2026-12-16-sensor-suite-review.md` on `main` | AFN ~40 W operating; ORIGIN 36 W; MEMS-A 1 W; mini TLS 14 W average |
+| [M] | Mass-budget options, PR #69, `research/notes/2026-12-17-mass-budget-v1-options.md` | Ø 6.6 m: ≥30% margin at 55 km needs floating hardware ≤ 93.9 kg vs 100–135 kg band; Ø ~7.5 m for the top of the band |
 
 No new URL is cited. Constants: equatorial night = half the solar-relative circumnavigation; charge factor 0.85; DoD target 50%; dayside cosine 0.5, all as in the baseline and PR #71.
 
-## 2. Anchored inputs (PR #71 at \`ce1333f\`)
+## 2. Anchored inputs (PR #71 at `ce1333f`)
 
 **Night duration, solar-relative.** Circumference at 55 km = 2π × (6051.8 + 55) = **38,370.2 km** [P5]. The sub-solar point moves prograde relative to the surface at 2π × 6106.8 km / 2802.0 h = **3.80 m/s** [P5], opposite the retrograde superrotation, so the solar-relative speed is 66–69 + 3.80 m/s.
 
@@ -45,7 +45,7 @@ No new URL is cited. Constants: equatorial night = half the solar-relative circu
 
 | Night draw | Night energy, 73.20 → 76.35 h | Nameplate for 50% DoD | DoD on 400 Wh |
 |---|---:|---:|---:|
-| 3.6 W (baseline \`float_night\`) | **263.5 → 274.8 Wh** | **527.0 → 549.7 Wh** | **65.9 → 68.7%** |
+| 3.6 W (baseline `float_night`) | **263.5 → 274.8 Wh** | **527.0 → 549.7 Wh** | **65.9 → 68.7%** |
 | 5.4 W (AFN keep-alive at 40 W × 0.05, sensitivity) | **395.3 → 412.3 Wh** | **790.6 → 824.5 Wh** | **98.8 → 103.1%** |
 
 **Dayside.** Recharge power = night draw / 0.85 = **4.24 W** at 3.6 W and **6.35 W** at 5.4 W, independent of night length because the equatorial dayside equals the night. Dayside need = day load + recharge. Mode averages reproduce: float day **8.04 W**, float night **3.60 W**.
@@ -53,7 +53,7 @@ No new URL is cited. Constants: equatorial night = half the solar-relative circu
 | Patch output reference | Output | 0.25 m² peak | Dayside avg (× 0.5) |
 |---|---:|---:|---:|
 | Baseline stored (28 W / 0.25 m²) | **112 W/m²** | 28.0 W | 14.0 W |
-| Baseline notes / \`docs/power-budget-v1.md\` | **~200 W/m²** | 50.0 W | 25.0 W |
+| Baseline notes / `docs/power-budget-v1.md` | **~200 W/m²** | 50.0 W | 25.0 W |
 | JPL FY23, cell level [P2] | 357 W/m² | 89.3 W | 44.6 W |
 | Landis & Haag, 55 km, array level [P1] | 404.4 W/m² | 101.1 W | 50.6 W |
 
@@ -209,17 +209,17 @@ No new URL is cited. Constants: equatorial night = half the solar-relative circu
 
 Comms (PR #66/#67): PR #71 found the UHF allocation (8 W × 0.10 by day) already covers the scheduled contacts ~6×, so no option here changes the comms loads.
 
-## 8. Proposed \`power-budget.json\` v1 deltas (reference only; JSON untouched)
+## 8. Proposed `power-budget.json` v1 deltas (reference only; JSON untouched)
 
 | # | Field | Baseline | Option A | Option B | Option C |
 |---|---|---|---|---|---|
 | 1 | night-duration notes | ~50–60 h | 73.20–76.35 h solar-relative at VEGA 66–69 m/s (53–54 km), pending a 55 km wind estimate | same | same |
-| 2 | \`generation.float_solar_w_peak_est\` | 28 | **50** (0.25 m² × ~200 W/m²) | 28 (30.2–33.6 if patch enlarged) | **44.8–50.4** |
-| 3 | patch area in \`generation.notes\` | ~0.25 m² | 0.25 m² | 0.25 m² (0.27–0.30 m² optional) | **0.40–0.45 m²** |
-| 4 | \`generation.notes\` derate | "~200 W/m²" text vs 112 W/m² stored | state ~200 W/m² and add derate chain from 357 W/m² [P2] / 404.4 W/m² [P1] | state 112 W/m² conservative and why | state 112 W/m² conservative and why |
-| 5 | \`storage.battery_wh_est\` | 400 | **550–600** | 400 | **550–600** (3.6 W night) / **825–850** (5.4 W night) |
-| 6 | \`storage.dod_fraction_est\` | 0.5 | 0.5 | **0.66–0.69** accepted, if cell qualified | 0.5 |
-| 7 | \`storage.notes\` | "Night ~55 h × 3.6 W ≈ 198 Wh" | 73.20–76.35 h × 3.6 W = 263.5–274.8 Wh | same energy; DoD 65.9–68.7% | same energy; 5.4 W sensitivity 395.3–412.3 Wh |
+| 2 | `generation.float_solar_w_peak_est` | 28 | **50** (0.25 m² × ~200 W/m²) | 28 (30.2–33.6 if patch enlarged) | **44.8–50.4** |
+| 3 | patch area in `generation.notes` | ~0.25 m² | 0.25 m² | 0.25 m² (0.27–0.30 m² optional) | **0.40–0.45 m²** |
+| 4 | `generation.notes` derate | "~200 W/m²" text vs 112 W/m² stored | state ~200 W/m² and add derate chain from 357 W/m² [P2] / 404.4 W/m² [P1] | state 112 W/m² conservative and why | state 112 W/m² conservative and why |
+| 5 | `storage.battery_wh_est` | 400 | **550–600** | 400 | **550–600** (3.6 W night) / **825–850** (5.4 W night) |
+| 6 | `storage.dod_fraction_est` | 0.5 | 0.5 | **0.66–0.69** accepted, if cell qualified | 0.5 |
+| 7 | `storage.notes` | "Night ~55 h × 3.6 W ≈ 198 Wh" | 73.20–76.35 h × 3.6 W = 263.5–274.8 Wh | same energy; DoD 65.9–68.7% | same energy; 5.4 W sensitivity 395.3–412.3 Wh |
 | 8 | AFN day duty (after D1) | 0.25 | ≤0.08 per D1 | **≤0.068** unless patch ≥0.2585 m² | ≤0.08 per D1 |
 
 ## 9. Recommendation (agent view, not a decision)
@@ -241,6 +241,6 @@ Option A closes D1 and D5 with the smallest mass change, but only if the documen
 
 ## 11. Verification
 
-- All arithmetic above was recomputed in Python from \`power-budget.json\`, \`sensor-suite.json\`, and the PR #71 (\`ce1333f\`) inputs; PR #71 §3–§6 values reproduce.
-- \`cd site && pnpm run ci\` (validate:content, check:mass, check:power, typecheck, lint, build): see PR.
-- Files changed: \`research/notes/2026-12-18-power-budget-v1-options.md\` only. No \`site/content/data/*.json\`, \`docs/\`, or protected path is touched.
+- All arithmetic above was recomputed in Python from `power-budget.json`, `sensor-suite.json`, and the PR #71 (`ce1333f`) inputs; PR #71 §3–§6 values reproduce.
+- `cd site && pnpm run ci` (validate:content, check:mass, check:power, typecheck, lint, build): see PR.
+- Files changed: `research/notes/2026-12-18-power-budget-v1-options.md` only. No `site/content/data/*.json`, `docs/`, or protected path is touched.

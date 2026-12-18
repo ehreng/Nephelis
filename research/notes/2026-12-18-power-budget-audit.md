@@ -46,12 +46,12 @@ The baseline says the balloon circumnavigates in ~4–5 Earth days, so night is 
 | Baseline 4 Earth days | 111.0 m/s | 96 h | 48 h |
 | Baseline 5 Earth days | 88.8 m/s | 120 h | 60 h |
 | Baseline night 50–60 h | 106.6–88.8 m/s | — | 50–60 h |
-| **VEGA 2, 53–54 km** [P3] | **66 m/s** | **161.9 h (6.74 d)** | **80.9 h** |
-| **VEGA 1, 53–54 km** [P3] | **69 m/s** | **154.8 h (6.45 d)** | **77.4 h** |
+| **VEGA 2, 53–54 km** [P3] | **66 m/s** (surface-relative); **69.8 m/s** solar-relative | **152.7 h (6.36 d)** | **76.3 h** |
+| **VEGA 1, 53–54 km** [P3] | **69 m/s** (surface-relative); **72.8 m/s** solar-relative | **146.4 h (6.10 d)** | **73.2 h** |
 
-The VEGA rows use the solar-relative period (atmosphere vs the sub-solar point, from the sidereal rotation and orbit in [P5]); the inertial period is within 0.4 h. VEGA also crossed the morning terminator 32–34 h after a near-midnight injection [P3], roughly a quarter circuit (38.6–40.4 h at these speeds), which is consistent with a ~6.5–6.7 day circuit.
+The VEGA zonal speeds are relative to the surface. Venus's surface rotates retrograde while its orbit is prograde, so the sub-solar point moves **prograde** relative to the surface at 2π × 6106.8 km / 2802.0 h ≈ **3.80 m/s** [P5] (the Sun rises in the west). Retrograde superrotation moves opposite the sub-solar point, so the solar-relative zonal speed is 66–69 + 3.80 ≈ **69.8–72.8 m/s**, and the VEGA rows use that solar-relative speed for the circumnavigation and night. For contrast, treating 66–69 m/s as inertial would give 154.8–161.9 h circuits and ~77.4–80.9 h nights. VEGA also crossed the morning terminator 32–34 h after a near-midnight injection [P3], roughly a quarter circuit (36.6–38.2 h at these solar-relative speeds), which is broadly consistent with a ~6.1–6.4 day circuit.
 
-So at VEGA-like winds the equatorial night is **~77–81 h**, about **1.3–1.6×** the baseline 50–60 h. Caveats: VEGA floated at 53–54 km, and zonal wind varies with altitude, latitude, and time; a 55 km wind near 90–100 m/s would recover the baseline. No 55 km wind measurement was checked here, so treat 77–81 h as the heritage-anchored case, not a proven value.
+So at VEGA-like winds the equatorial night is **~73–76 h**, about **1.2–1.5×** the baseline 50–60 h. Caveats: VEGA floated at 53–54 km, and zonal wind varies with altitude, latitude, and time; a 55 km wind near 90–100 m/s would recover the baseline. No 55 km wind measurement was checked here, so treat 73–76 h as the heritage-anchored case, not a proven value.
 
 ## 4. Finding 2: the 400 Wh battery does not hold 50% DoD for the longer night
 
@@ -62,14 +62,14 @@ Night load 3.60 W (baseline). Usable capacity at 50% DoD = 200 Wh.
 | JSON low | 50 | 180.0 Wh | 360 Wh | 45.0% |
 | JSON nominal | 55 | 198.0 Wh | 396 Wh | 49.5% |
 | JSON high | 60 | 216.0 Wh | 432 Wh | 54.0% |
-| VEGA 69 m/s | 77.4 | 278.6 Wh | 557 Wh | 69.7% |
-| VEGA 66 m/s | 80.9 | 291.3 Wh | 583 Wh | 72.8% |
+| VEGA 69 m/s (72.8 m/s solar-relative) | 73.2 | 263.5 Wh | 527 Wh | 65.9% |
+| VEGA 66 m/s (69.8 m/s solar-relative) | 76.3 | 274.8 Wh | 550 Wh | 68.7% |
 
-If the AFN keep-alive scales with its published ~40 W operating power (#63/#64), night load becomes 3.60 − 0.20 + 40 × 0.05 = **5.40 W**. Then even the 55 h night needs **297 Wh** (594 Wh nameplate, 74.2% DoD), and the VEGA-speed nights need **418–437 Wh**, more than the whole 400 Wh nameplate. No published AFN standby figure was found, so this is a sensitivity case.
+If the AFN keep-alive scales with its published ~40 W operating power (#63/#64), night load becomes 3.60 − 0.20 + 40 × 0.05 = **5.40 W**. Then even the 55 h night needs **297 Wh** (594 Wh nameplate, 74.2% DoD), and the VEGA-speed nights need **~395–412 Wh** (98.8–103.1% DoD on 400 Wh), near or above the whole 400 Wh nameplate. No published AFN standby figure was found, so this is a sensitivity case.
 
 Dayside recharge power is 3.6 / 0.85 = **4.24 W** whatever the night length, because at the equator the dayside is as long as the night. The longer night is a **storage** problem, not a generation problem.
 
-Mass: at 150 Wh/kg cell level [P8], 557–583 Wh is **3.72–3.88 kg** of cells vs **2.67 kg** for 400 Wh, **+1.05 to +1.22 kg**. At 191 Wh/kg [P7] the delta is +0.82 to +0.96 kg. Small against the 25–35 kg avionics/power line, but it adds to the floating mass that #68/#69 found tight. Cycle count is low: ~4.4–4.7 night cycles in 30 days and ~13–14 in 90 days, so a deeper DoD may be acceptable if the cell is qualified for it ([P8] quotes >2000 cycles at 100% DoD at 20 °C; Venus float temperature at 55 km is 302.3 K ≈ 29 °C [P6]).
+Mass: at 150 Wh/kg cell level [P8], 527–550 Wh is **3.51–3.66 kg** of cells vs **2.67 kg** for 400 Wh, **+0.85 to +1.00 kg**. At 191 Wh/kg [P7] the delta is +0.66 to +0.79 kg. Small against the 25–35 kg avionics/power line, but it adds to the floating mass that #68/#69 found tight. Cycle count is low: ~4.7–4.9 night cycles in 30 days and ~14–15 in 90 days, so a deeper DoD may be acceptable if the cell is qualified for it ([P8] quotes >2000 cycles at 100% DoD at 20 °C; Venus float temperature at 55 km is 302.3 K ≈ 29 °C [P6]).
 
 ## 5. Finding 3: the patch output is internally inconsistent, and conservative against published Venus-cloud cell data
 
@@ -87,7 +87,7 @@ Published reference points, both near-normal incidence:
 
 The baseline's 34 mW/cm² "upper literature point" is the same order as [P2]'s 35.7 mW/cm² (357 W/m²). The stored 112 W/m² is **31%** of 357 W/m² and **28%** of 404.4 W/m². Some derate is justified: [P2] is cell-level, and packing, encapsulant transmission, temperature (VIRA 55 km is ~29 °C, close to the 28 °C test), acid-coating ageing, and a non-equatorial Sun all reduce output. But the baseline does not document a derate chain from ~357–404 W/m² down to 112 W/m², and its own text says 200 W/m².
 
-Also, the dayside cosine factor 0.5 is conservative for a horizontal collector at the equator: the dayside mean of cos(solar zenith angle) at equinox is 2/π = **0.637**, which would give **17.8 W** instead of 14 W at 28 W peak. Inside cloud, diffuse light weakens the cosine dependence, so this is indicative only. The 0.25 m² polar cap on a Ø 6.6 m sphere spans only ~4.9° of arc, so it is effectively horizontal.
+Also, the dayside cosine factor 0.5 is conservative for a horizontal collector at the equator: the dayside mean of cos(solar zenith angle) at equinox is 2/π = **0.637**, which would give **17.8 W** instead of 14 W at 28 W peak. Inside cloud, diffuse light weakens the cosine dependence, so this is indicative only. The 0.25 m² polar cap on a Ø 6.6 m sphere has a half-angle of ~4.9° and a full angular span of ~9.8°, so it is effectively horizontal.
 
 ## 6. Finding 4: reconciliation with the #63/#64 sensor loads and #66/#67 comms loads
 
@@ -112,8 +112,8 @@ Dayside need = day load + 4.24 W recharge. Areas use the baseline cosine 0.5 and
 
 | # | Field | Baseline | Proposed | Why |
 |---|-------|----------|----------|-----|
-| 1 | Night duration notes | ~50–60 h | "~50–60 h assumes ~89–107 m/s zonal wind; VEGA measured 66–69 m/s at 53–54 km, giving ~77–81 h equatorial night" | Finding 1 |
-| 2 | `storage.battery_wh_est` / DoD | 400 Wh, 50% | Either ~560–580 Wh at 50% DoD for a ~77–81 h night, or keep 400 Wh and accept ~70–73% DoD (low cycle count), pending a 55 km wind estimate | Finding 2 |
+| 1 | Night duration notes | ~50–60 h | "~50–60 h assumes ~89–107 m/s zonal wind; VEGA measured 66–69 m/s at 53–54 km, giving ~73–76 h equatorial night (solar-relative)" | Finding 1 |
+| 2 | `storage.battery_wh_est` / DoD | 400 Wh, 50% | Either ~527–550 Wh at 50% DoD for a ~73–76 h night, or keep 400 Wh and accept ~66–69% DoD (low cycle count), pending a 55 km wind estimate | Finding 2 |
 | 3 | `generation` notes vs value | 28 W peak; notes say ~200 W/m² | Make the value and the notes agree, and add a derate chain from the cited Venus-cloud outputs (357 W/m² cell [P2], 404.4 W/m² array [P1]) | Finding 3 |
 | 4 | `afn` loads | 4.0 W | After D1: update day AFN and night AFN keep-alive together | Finding 2, 4 |
 | 5 | UHF duty | 0.10 day | Note that it already covers the comms schedule ~6× | Finding 4 |
@@ -121,6 +121,6 @@ Dayside need = day load + 4.24 W recharge. Areas use the baseline cosine 0.5 and
 ## 8. Verification
 
 - All arithmetic above was recomputed in Python from `power-budget.json`, `sensor-suite.json`, `comms-link.json`, and the cited figures.
-- All nine source URLs in §1 returned HTTP 200 on 2026-12-18, and the quoted figures were checked against the fetched documents.
+- All eight source URLs in §1 returned HTTP 200 on 2026-12-18, and the quoted figures were checked against the fetched documents.
 - `cd site && pnpm run ci` (validate:content, check:mass, check:power, typecheck, lint, build): see PR.
 - Files changed: `research/notes/2026-12-18-power-budget-audit.md` only. No `site/content/data/*.json`, `docs/`, or protected path is touched.

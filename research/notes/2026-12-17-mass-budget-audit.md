@@ -51,25 +51,27 @@ If the entry stack is 150–200 kg, the room left under 400 kg for a kick stage 
 
 Rocket equation with the JSON's Isp = 290 s and Δv = 2500 m/s: mass ratio = exp(2500 / (290 × 9.80665)) = **2.409**, so propellant is **58.5%** of the initial stack mass.
 
+With stage inert fraction ε = stage dry / stage wet, payload m_p, and mass ratio R: stage wet m_s = m_p (R − 1) / (1 − ε R), and payload capacity m_p = m_s (1 − ε R) / (R − 1). Tables (a) and (b) and the escape-case stage range in (d) were corrected to these forms after review.
+
 **(a) Stage needed to push the 150–200 kg entry stack through 2.5 km/s** (stage inert fraction ε = dry/wet):
 
 | ε | Stage for 150 kg payload | Stack total | Stage for 200 kg payload | Stack total |
 |---:|---:|---:|---:|---:|
-| 0.10 | 326 kg | 476 kg | 435 kg | 635 kg |
-| 0.15 | 416 kg | 566 kg | 554 kg | 754 kg |
-| 0.20 | 547 kg | 697 kg | 730 kg | 929 kg |
-| 0.25 | 758 kg | 908 kg | 1011 kg | 1211 kg |
+| 0.10 | 278 kg | 428 kg | 371 kg | 571 kg |
+| 0.15 | 331 kg | 481 kg | 441 kg | 641 kg |
+| 0.20 | 408 kg | 558 kg | 544 kg | 744 kg |
+| 0.25 | 531 kg | 681 kg | 708 kg | 908 kg |
 
-Even the lightest case (476 kg) is above 400 kg, and the JSON's own inert fraction (21–30%) makes it worse.
+Even the lightest case (428 kg) is above 400 kg, and the JSON's own inert fraction (21–30%) makes it worse.
 
 **(b) Payload a 330–380 kg stage can push through 2.5 km/s:**
 
 | Stage wet | ε = 0.10 | ε = 0.15 | ε = 0.20 | ε = 0.25 |
 |---:|---:|---:|---:|---:|
-| 330 kg | 104 kg | 88 kg | 71 kg | 55 kg |
-| 380 kg | 120 kg | 101 kg | 82 kg | 63 kg |
+| 330 kg | 178 kg | 150 kg | 121 kg | 93 kg |
+| 380 kg | 205 kg | 172 kg | 140 kg | 107 kg |
 
-All of these are below the 150–200 kg entry stack.
+At low inert fraction a 380 kg stage can push up to ~205 kg, which covers the bottom of the 150–200 kg entry stack. At the JSON's own dry masses of 80–100 kg (ε ≈ 0.21–0.30), however, the payload is **63–133 kg** (330/80: 97.5; 330/100: 63.3; 380/80: 133.0; 380/100: 98.8 kg), all below 150 kg, consistent with table (c).
 
 **(c) Δv the JSON stage can actually give the JSON entry stack** (using its dry 80–100 kg):
 
@@ -86,7 +88,7 @@ Only the lightest stage dry mass with the lightest entry stack (2.37 km/s) comes
 - From a 200–300 km circular LEO, the trans-Venus injection burn is **3.48–3.50 km/s**.
 - If the launcher delivers the stack to Earth escape (C3 ≈ 0), the remaining burn to v∞ = 2.5 km/s is only **~0.28 km/s**.
 
-So the kick-stage mass depends on who supplies the departure burn. That is the open "kick-stage-trade: make vs buy vs rideshare-provided Δv" item in the mission digest. For a ~0.28–0.5 km/s onboard burn, a stage sized for the 150–200 kg entry stack is roughly **50–170 kg** (ε 0.15–0.30), and the stack fits under 400 kg. For a LEO departure with its own stage, the stack is roughly 480 kg or more at best-case ε, above 400 kg.
+So the kick-stage mass depends on who supplies the departure burn. That is the open "kick-stage-trade: make vs buy vs rideshare-provided Δv" item in the mission digest. For a ~0.28–0.5 km/s onboard burn, a stage sized for the 150–200 kg entry stack is roughly **19–60 kg** (ε 0.15–0.30), and the stack fits under 400 kg. For a LEO departure with its own stage, the stack is roughly 700 kg or more at best-case ε (150 kg entry, ε = 0.10: ~703 kg), above 400 kg.
 
 ## 5. Finding 3: buoyancy at 55 km leaves little or no margin at the top of the mass bands
 

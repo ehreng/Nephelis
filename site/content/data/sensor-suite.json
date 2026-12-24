@@ -101,7 +101,7 @@
   ],
   "derived": {
     "science_mass_g": 7600,
-    "science_avg_w_float_day": 3.04,
+    "science_avg_w_float_day": 2.94,
     "science_data_kb_day_no_images": 1950,
     "notes": "science_avg_w = sum(power_w * duty_float_day). Image data is duty-cycled and queued behind science; see comms-link.json."
   }

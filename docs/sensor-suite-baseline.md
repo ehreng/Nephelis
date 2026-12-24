@@ -32,7 +32,7 @@ The bay is the gondola. It is not a 1 kg pod.
 
 TRL is a **class guess**, not a flight unit. Image kilobytes are produced; they sit behind science in the downlink queue (`comms-link.json`).
 
-Science day-average load ≈ **3.0 W**. Full float-day bus (avionics + UHF + thermal + margin) ≈ **8.0 W**. See power v1.
+Science day-average load is **2.94 W** (`sum(power_w × duty_float_day)`). Full float-day bus (avionics + UHF + thermal + margin) is **8.04 W**. See power v1. The 2026-12-24 review is `research/notes/2026-12-24-sensor-suite-review.md`. Public grams and watts were left as architecture targets.
 
 ## What this is not
 
@@ -43,6 +43,6 @@ Science day-average load ≈ **3.0 W**. Full float-day bus (avionics + UHF + the
 
 ## Next
 
-1. Independent review of the grams/watts (claimable GitHub issue).
+1. Independent review of the grams/watts: `research/notes/2026-12-24-sensor-suite-review.md` (issue #47). Deltas are recorded there and not applied.
 2. Named sensor lab still TBD (`partners.json` `p-sensor-lab`).
 3. Gate 3 mock: one camera + one T/P channel + cyan ring + one stored packet.

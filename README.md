@@ -31,6 +31,8 @@ nephelis/
 ├── automation/            # Scripts, prompts, social drafts
 ├── decks/                 # Site deck (PDF) + generated metrics + press kit
 ├── docs/                  # Architecture + runbooks
+├── docs/governance/       # Onboarding, HR drafts, membership certificates
+├── tools/membership-certificates/  # ML-DSA-65 certificate prototype
 └── assets/                # Visuals / media
 ```
 
@@ -136,7 +138,7 @@ Latest brief: [`aether-os/briefs/latest.md`](./aether-os/briefs/latest.md)
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md). Easiest paths:
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md) and the [Code of Conduct](./CODE_OF_CONDUCT.md). Onboarding and volunteer-policy drafts: [`docs/governance/`](./docs/governance/README.md). Easiest paths:
 
 1. Edit JSON under `site/content/data/`  
 2. Add a research note under `research/`  

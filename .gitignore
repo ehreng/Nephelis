@@ -18,3 +18,11 @@ site/.env.*.local
 # OS / editor
 .DS_Store
 *.log
+
+# Membership certificate secrets and local issuance state
+*.key
+keys/
+tools/membership-certificates/keys/
+tools/membership-certificates/issued/
+tools/membership-certificates/state/
+tools/membership-certificates/node_modules/

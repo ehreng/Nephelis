@@ -44,8 +44,9 @@ Examples: `NEPH-2027-0001`, `NEPH-2027-0002`.
 Rules:
 
 - The issuer assigns the next unused serial from a local registry (`tools/membership-certificates/state/registry.json`, gitignored).
+- The registry stores issuance state **keyed by year**. Switching `--year` never overwrites earlier years or reuses serial numbers. Returning to a prior year continues that year's counter.
 - Serials are never reused, including after revocation.
-- Year rollover starts a new counter at `0001` for the new year.
+- Year rollover starts a new counter at `0001` for the new year and keeps prior-year records.
 - If the counter would exceed `9999`, stop and extend the scheme (`[TBD]`).
 
 The public ledger, if published, should list serial, track, issue date, fingerprint, and status — **not** private contact data. Ledger location: **`[TBD]`**.
@@ -60,7 +61,7 @@ Why ML-DSA-65:
 - Category 3 is a conservative default for long-lived recognition artifacts.
 - Widely implemented; this prototype uses the audited-style, widely used [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum) library (FIPS 204 ML-DSA).
 
-**Optional hybrid:** Ed25519 (classical) alongside ML-DSA-65. When `--hybrid` is used at `keygen` and `issue`, verification requires **both** signatures to succeed. Hybrid protects against a surprise classical or lattice break during the transition years. NIST IR 8547 (final, Oct 2026) deprecates classical public-key signatures after 2030 and disallows them after 2035; new systems should treat ML-DSA as the long-term algorithm and Ed25519 as optional transition armor.
+**Optional hybrid:** Ed25519 (classical) alongside ML-DSA-65. When `--hybrid` is used at `keygen` and `issue`, verification requires **both** signatures to succeed. The signed payload also includes `ed25519PublicKeyFingerprint` (SHA-256 of the Ed25519 SPKI public key). Verification checks that the embedded Ed25519 public key hashes to that payload fingerprint and, unless `--allow-unpinned` is used, to the pinned `--ed25519-fingerprint`. Hybrid protects against a surprise classical or lattice break during the transition years. NIST IR 8547 (final, Oct 2026) deprecates classical public-key signatures after 2030 and disallows them after 2035; new systems should treat ML-DSA as the long-term algorithm and Ed25519 as optional transition armor.
 
 Domain separation: ML-DSA `context` is the UTF-8 string `nephelis.membership.v1`.
 
@@ -95,7 +96,8 @@ JSON envelope (illustrative):
     "issuer": "Nephelis Industries / Project AETHER",
     "algorithm": "ML-DSA-65 (FIPS 204)",
     "publicKeyFingerprint": "sha256:…",
-    "hybrid": false
+    "hybrid": false,
+    "ed25519PublicKeyFingerprint": "sha256:… (hybrid certificates only)"
   },
   "signature": {
     "algorithm": "ML-DSA-65",
@@ -136,24 +138,30 @@ Anyone with the certificate JSON and the issuer public key can verify offline:
 ```bash
 cd tools/membership-certificates
 pnpm install
-pnpm cli verify --cert issued/NEPH-2027-0001.json
+pnpm cli verify --cert issued/NEPH-2027-0001.json --fingerprint sha256:<published-ml-dsa-fingerprint>
 ```
 
 Verification steps:
 
 1. Parse the JSON envelope.
-2. Recompute canonical JSON of `payload`.
-3. Check `payload.publicKeyFingerprint` against SHA-256 of the ML-DSA public key.
-4. Verify the ML-DSA-65 signature over the canonical payload with context `nephelis.membership.v1`.
-5. If `payload.hybrid` is true, also verify the Ed25519 signature.
-6. Reject on any mismatch, missing field, or tampered byte.
+2. Reject unless `schema` is `nephelis.membership.cert.v1` **and** `payload.schema` is `nephelis.membership.v1`.
+3. Require pinned fingerprints by default: `--fingerprint` for every certificate, plus `--ed25519-fingerprint` for hybrid certificates.
+4. Recompute canonical JSON of `payload`.
+5. Check `payload.publicKeyFingerprint` against SHA-256 of the ML-DSA public key, and match the pinned `--fingerprint`.
+6. Verify the ML-DSA-65 signature over the canonical payload with context `nephelis.membership.v1`.
+7. If `payload.hybrid` is true, hash the embedded Ed25519 public key, match `payload.ed25519PublicKeyFingerprint` and the pinned `--ed25519-fingerprint`, then verify the Ed25519 signature.
+8. Reject on any mismatch, missing field, or tampered byte.
 
-Trust anchor: the verifier must obtain the public key / fingerprint from the project’s published channel, not only from the certificate file. A forger can attach their own key unless the fingerprint is compared with the published issuer fingerprint.
+Trust anchor: the verifier must obtain the public key / fingerprint from the project’s published channel, not only from the certificate file. A forger can attach their own key unless the fingerprint is compared with the published issuer fingerprint. Unpinned verification is refused by default.
 
-Optional pin:
+Local self-consistency smoke tests may pass `--allow-unpinned`. That flag prints a warning and does **not** prove issuer identity.
+
+Hybrid pin example:
 
 ```bash
-pnpm cli verify --cert issued/NEPH-2027-0001.json --fingerprint sha256:<published-fingerprint>
+pnpm cli verify --cert issued/NEPH-2027-0001.json \
+  --fingerprint sha256:<published-ml-dsa-fingerprint> \
+  --ed25519-fingerprint sha256:<published-ed25519-fingerprint>
 ```
 
 ## 7. CLI
@@ -170,9 +178,16 @@ pnpm cli keygen --hybrid
 # Issue the next numbered certificate
 pnpm cli issue --name "Ada Lovelace" --role "contributor" --tier contributor
 pnpm cli issue --name "Ada Lovelace" --role "working-group member" --tier working-group --hybrid
+pnpm cli issue --name "Ada Lovelace" --role "contributor" --tier contributor --year 2028
 
-# Verify signature integrity / detect tampering
-pnpm cli verify --cert issued/NEPH-2027-0001.json
+# Verify with published issuer fingerprints (required by default)
+pnpm cli verify --cert issued/NEPH-2027-0001.json --fingerprint sha256:<published-ml-dsa-fingerprint>
+pnpm cli verify --cert issued/NEPH-2027-0001.json \
+  --fingerprint sha256:<published-ml-dsa-fingerprint> \
+  --ed25519-fingerprint sha256:<published-ed25519-fingerprint>
+
+# Local self-consistency smoke test only
+pnpm cli verify --cert issued/NEPH-2027-0001.json --allow-unpinned
 ```
 
 Tiers: `observer` | `contributor` | `working-group` | `core`.

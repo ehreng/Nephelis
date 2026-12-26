@@ -3,7 +3,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js";
 import { canonicalize, utf8 } from "./canonical.js";
-import { fingerprintFromPublicKey, fromBase64, toBase64 } from "./encoding.js";
+import {
+  fingerprintFromEd25519PublicKey,
+  fingerprintFromPublicKey,
+  fromBase64,
+  toBase64,
+} from "./encoding.js";
 import { loadIssuerKeys } from "./keys.js";
 import type { ToolPaths } from "./paths.js";
 import { allocateSerial, recordIssuance, saveRegistry } from "./registry.js";
@@ -39,11 +44,18 @@ export type IssueResult = {
   htmlPath: string;
 };
 
+export type VerifyOptions = {
+  fingerprint?: string;
+  ed25519Fingerprint?: string;
+  allowUnpinned?: boolean;
+};
+
 export type VerifyResult = {
   ok: boolean;
   reason?: string;
   serial?: string;
   fingerprint?: string;
+  ed25519Fingerprint?: string;
 };
 
 export function parseTier(value: string): Tier {
@@ -79,6 +91,13 @@ export function issueCertificate(paths: ToolPaths, options: IssueOptions): Issue
     publicKeyFingerprint: fingerprint,
     hybrid,
   };
+
+  if (hybrid) {
+    if (!keys.ed25519PublicPem) {
+      throw new Error("Hybrid keys missing");
+    }
+    payload.ed25519PublicKeyFingerprint = fingerprintFromEd25519PublicKey(keys.ed25519PublicPem);
+  }
 
   const message = utf8(canonicalize(payload));
   const mldsaSig = ml_dsa65.sign(message, keys.mldsaSecret, { context: CONTEXT_BYTES });
@@ -124,10 +143,7 @@ export function loadCertificate(file: string): SignedCertificate {
   return JSON.parse(readFileSync(file, "utf8")) as SignedCertificate;
 }
 
-export function verifyCertificate(
-  cert: SignedCertificate,
-  options: { fingerprint?: string } = {},
-): VerifyResult {
+export function verifyCertificate(cert: SignedCertificate, options: VerifyOptions = {}): VerifyResult {
   try {
     if (cert.schema !== CERT_SCHEMA) {
       return { ok: false, reason: "Unsupported certificate schema" };
@@ -135,11 +151,31 @@ export function verifyCertificate(
     if (!cert.payload || !cert.signature) {
       return { ok: false, reason: "Certificate is missing payload or signature" };
     }
+    if (cert.payload.schema !== PAYLOAD_SCHEMA) {
+      return { ok: false, reason: "Unsupported payload schema", serial: cert.payload.serial };
+    }
     if (cert.signature.algorithm !== "ML-DSA-65") {
       return { ok: false, reason: "Unexpected ML-DSA algorithm label" };
     }
     if (cert.signature.context !== MLDSA_CONTEXT) {
       return { ok: false, reason: "Unexpected ML-DSA context" };
+    }
+
+    if (!options.allowUnpinned) {
+      if (!options.fingerprint) {
+        return {
+          ok: false,
+          reason: "Verification requires a pinned ML-DSA-65 fingerprint (--fingerprint). Pass --allow-unpinned only for local self-consistency smoke tests.",
+          serial: cert.payload.serial,
+        };
+      }
+      if (cert.payload.hybrid && !options.ed25519Fingerprint) {
+        return {
+          ok: false,
+          reason: "Hybrid verification requires a pinned Ed25519 fingerprint (--ed25519-fingerprint). Pass --allow-unpinned only for local self-consistency smoke tests.",
+          serial: cert.payload.serial,
+        };
+      }
     }
 
     const publicKey = fromBase64(cert.signature.publicKey);
@@ -164,10 +200,38 @@ export function verifyCertificate(
       return { ok: false, reason: "ML-DSA-65 signature verification failed", serial: cert.payload.serial, fingerprint };
     }
 
+    let ed25519Fingerprint: string | undefined;
     if (cert.payload.hybrid) {
       if (!cert.hybridSignature || cert.hybridSignature.algorithm !== "Ed25519") {
         return { ok: false, reason: "Hybrid certificate is missing an Ed25519 signature", serial: cert.payload.serial };
       }
+      if (!cert.payload.ed25519PublicKeyFingerprint) {
+        return {
+          ok: false,
+          reason: "Hybrid certificate payload is missing the Ed25519 public key fingerprint",
+          serial: cert.payload.serial,
+        };
+      }
+
+      ed25519Fingerprint = fingerprintFromEd25519PublicKey(cert.hybridSignature.publicKey);
+      if (cert.payload.ed25519PublicKeyFingerprint !== ed25519Fingerprint) {
+        return {
+          ok: false,
+          reason: "Ed25519 public key fingerprint does not match payload",
+          serial: cert.payload.serial,
+          fingerprint,
+        };
+      }
+      if (options.ed25519Fingerprint && options.ed25519Fingerprint !== ed25519Fingerprint) {
+        return {
+          ok: false,
+          reason: "Ed25519 fingerprint does not match the pinned issuer fingerprint",
+          serial: cert.payload.serial,
+          fingerprint,
+          ed25519Fingerprint,
+        };
+      }
+
       const edOk = edVerify(
         null,
         message,
@@ -179,16 +243,13 @@ export function verifyCertificate(
       }
     }
 
-    return { ok: true, serial: cert.payload.serial, fingerprint };
+    return { ok: true, serial: cert.payload.serial, fingerprint, ed25519Fingerprint };
   } catch (error) {
     const reason = error instanceof Error ? error.message : "Verification error";
     return { ok: false, reason };
   }
 }
 
-export function verifyCertificateFile(
-  file: string,
-  options: { fingerprint?: string } = {},
-): VerifyResult {
+export function verifyCertificateFile(file: string, options: VerifyOptions = {}): VerifyResult {
   return verifyCertificate(loadCertificate(file), options);
 }

@@ -20,6 +20,8 @@ export type CertificatePayload = {
   algorithm: string;
   publicKeyFingerprint: string;
   hybrid: boolean;
+  /** Present on hybrid certificates: SHA-256 of the Ed25519 SPKI public key. */
+  ed25519PublicKeyFingerprint?: string;
 };
 
 export type MlDsaSignatureBlock = {
@@ -42,13 +44,21 @@ export type SignedCertificate = {
   hybridSignature?: Ed25519SignatureBlock;
 };
 
+export type RegistryIssuance = {
+  serial: string;
+  issuedAt: string;
+  tier: Tier;
+  fingerprint: string;
+};
+
+/** Per-year issuance counter and history. */
 export type Registry = {
   year: number;
   next: number;
-  issued: Array<{
-    serial: string;
-    issuedAt: string;
-    tier: Tier;
-    fingerprint: string;
-  }>;
+  issued: RegistryIssuance[];
+};
+
+/** On-disk registry keyed by certificate year so rollover never wipes prior years. */
+export type RegistryStore = {
+  years: Record<string, Omit<Registry, "year">>;
 };

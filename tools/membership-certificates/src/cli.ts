@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { fingerprintFromPublicKey, fromBase64 } from "./encoding.js";
+import { fingerprintFromEd25519PublicKey, fingerprintFromPublicKey, fromBase64 } from "./encoding.js";
 import { generateIssuerKeys } from "./keys.js";
-import { issueCertificate, verifyCertificateFile } from "./certificates.js";
+import { issueCertificate, loadCertificate, verifyCertificateFile } from "./certificates.js";
 import { resolvePaths } from "./paths.js";
 import { readFileSync } from "node:fs";
 
@@ -42,9 +42,11 @@ function usage(): never {
 Usage:
   pnpm cli keygen [--hybrid] [--force] [--root <dir>]
   pnpm cli issue --name <name> --role <role> --tier <tier> [--hybrid] [--year 2027] [--root <dir>]
-  pnpm cli verify --cert <file> [--fingerprint sha256:<hex>]
+  pnpm cli verify --cert <file> --fingerprint sha256:<hex> [--ed25519-fingerprint sha256:<hex>]
+  pnpm cli verify --cert <file> --allow-unpinned
 
 Private keys are written only under <root>/keys and must never be committed.
+Pinned verification is required by default. --allow-unpinned is only for local self-consistency smoke tests.
 `);
   process.exit(1);
 }
@@ -66,7 +68,9 @@ function main(): void {
     console.log(`Wrote ML-DSA-65 issuer keys to ${paths.keysDir}`);
     console.log(`Public key fingerprint: ${fingerprintFromPublicKey(publicKey)}`);
     if (result.hybrid) {
+      const ed25519Pem = readFileSync(paths.ed25519Public, "utf8");
       console.log("Also wrote Ed25519 hybrid keys.");
+      console.log(`Ed25519 public key fingerprint: ${fingerprintFromEd25519PublicKey(ed25519Pem)}`);
     }
     console.log("Private keys stay in keys/ and are gitignored. Do not commit them.");
     return;
@@ -90,14 +94,44 @@ function main(): void {
     console.log(`SVG:  ${issued.svgPath}`);
     console.log(`HTML: ${issued.htmlPath}`);
     console.log(`Fingerprint: ${issued.certificate.payload.publicKeyFingerprint}`);
+    if (issued.certificate.payload.ed25519PublicKeyFingerprint) {
+      console.log(`Ed25519 fingerprint: ${issued.certificate.payload.ed25519PublicKeyFingerprint}`);
+    }
     return;
   }
 
   if (command === "verify") {
-    const cert = flagString(flags, "cert");
-    if (!cert) usage();
-    const result = verifyCertificateFile(cert, {
-      fingerprint: flagString(flags, "fingerprint"),
+    const certPath = flagString(flags, "cert");
+    if (!certPath) usage();
+
+    const allowUnpinned = Boolean(flags["allow-unpinned"]);
+    const fingerprint = flagString(flags, "fingerprint");
+    const ed25519Fingerprint = flagString(flags, "ed25519-fingerprint");
+
+    if (allowUnpinned) {
+      console.error(
+        "WARNING: --allow-unpinned skips issuer fingerprint pinning. Use only for local self-consistency smoke tests. Do not treat an unpinned VALID result as proof of issuer identity.",
+      );
+    } else {
+      if (!fingerprint) {
+        console.error(
+          "INVALID: pinned verification requires --fingerprint sha256:<published-ml-dsa-fingerprint>. Use --allow-unpinned only for local smoke tests.",
+        );
+        process.exit(2);
+      }
+      const preview = loadCertificate(certPath);
+      if (preview.payload?.hybrid && !ed25519Fingerprint) {
+        console.error(
+          "INVALID: hybrid certificates require --ed25519-fingerprint sha256:<published-ed25519-fingerprint>. Use --allow-unpinned only for local smoke tests.",
+        );
+        process.exit(2);
+      }
+    }
+
+    const result = verifyCertificateFile(certPath, {
+      fingerprint,
+      ed25519Fingerprint,
+      allowUnpinned,
     });
     if (!result.ok) {
       console.error(`INVALID: ${result.reason ?? "verification failed"}`);
@@ -105,6 +139,9 @@ function main(): void {
     }
     console.log(`VALID: ${result.serial}`);
     console.log(`Fingerprint: ${result.fingerprint}`);
+    if (result.ed25519Fingerprint) {
+      console.log(`Ed25519 fingerprint: ${result.ed25519Fingerprint}`);
+    }
     return;
   }
 

@@ -60,9 +60,10 @@ export function renderHtml(cert: SignedCertificate): string {
       <div>Issued: ${escapeHtml(p.issuedAt)}</div>
       <div>Algorithm: ${escapeHtml(p.algorithm)}</div>
       <div>Fingerprint: ${escapeHtml(p.publicKeyFingerprint)}</div>
+      ${p.ed25519PublicKeyFingerprint ? `<div>Ed25519 fingerprint: ${escapeHtml(p.ed25519PublicKeyFingerprint)}</div>` : ""}
       <div>Schema: ${escapeHtml(p.schema)}</div>
       <div>Hybrid: ${p.hybrid ? "yes" : "no"}</div>
-      <div>Verify: pnpm cli verify --cert issued/${escapeHtml(p.serial)}.json</div>
+      <div>Verify: pnpm cli verify --cert issued/${escapeHtml(p.serial)}.json --fingerprint ${escapeHtml(p.publicKeyFingerprint)}${p.ed25519PublicKeyFingerprint ? ` --ed25519-fingerprint ${escapeHtml(p.ed25519PublicKeyFingerprint)}` : ""}</div>
     </div>
   </main>
 </body>

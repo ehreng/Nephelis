@@ -5,13 +5,32 @@ import {
   crewSignalAutoReply,
   notifyTeam,
 } from '@/lib/leads';
+import {
+  escapeHtml,
+  guardPublicForm,
+  normalizeEmail,
+  readJsonObject,
+} from '@/lib/security';
 
 export async function POST(request: NextRequest) {
   try {
-    const { email } = await request.json();
+    const body = await readJsonObject(request);
+    if (!body) {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
 
+    const guard = await guardPublicForm(request, body, 'subscribe');
+    if (!guard.ok) {
+      if (guard.silent) return NextResponse.json({ success: true });
+      const headers = guard.retryAfterSec
+        ? { 'Retry-After': String(guard.retryAfterSec) }
+        : undefined;
+      return NextResponse.json({ error: guard.error }, { status: guard.status, headers });
+    }
+
+    const email = normalizeEmail(body.email);
     if (!email) {
-      return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+      return NextResponse.json({ error: 'A valid email is required' }, { status: 400 });
     }
 
     await addToAudience({
@@ -19,13 +38,14 @@ export async function POST(request: NextRequest) {
       tags: ['crew-signal'],
     });
 
+    const safeEmail = escapeHtml(email);
     const team = await notifyTeam({
       fromKind: 'signals',
       replyTo: email,
       subject: `New Crew Signal Subscription: ${email}`,
       html: `
         <h2>New Subscription</h2>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
         <p><strong>Tag:</strong> crew-signal</p>
         <p><strong>Submitted at:</strong> ${new Date().toISOString()}</p>
         <hr />

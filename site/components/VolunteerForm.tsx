@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import HoneypotField from '@/components/HoneypotField';
+import TurnstileField from '@/components/TurnstileField';
 
 const SKILLS = [
   { id: 'structures', label: 'Structures' },
@@ -18,6 +20,8 @@ export default function VolunteerForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [skills, setSkills] = useState<string[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -35,7 +39,7 @@ export default function VolunteerForm() {
       const res = await fetch('/api/volunteer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message, skills }),
+        body: JSON.stringify({ name, email, message, skills, website, turnstileToken }),
       });
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Failed to submit');
@@ -53,14 +57,16 @@ export default function VolunteerForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-10 text-left max-w-xl mx-auto border border-white/10 glass-panel p-6"
+      className="relative mt-10 text-left max-w-xl mx-auto border border-white/10 glass-panel p-6"
     >
+      <HoneypotField value={website} onChange={setWebsite} />
       <div className="font-mono text-xs text-venus tracking-widest mb-4">VOLUNTEER INTAKE</div>
       <div className="grid sm:grid-cols-2 gap-4 mb-4">
         <div>
           <label className="block text-[10px] font-mono text-gray-500 mb-1">NAME</label>
           <input
             required
+            maxLength={120}
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full bg-black/60 border border-white/15 px-3 py-2 text-sm font-mono focus:outline-none focus:border-venus"
@@ -71,6 +77,7 @@ export default function VolunteerForm() {
           <input
             type="email"
             required
+            maxLength={254}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full bg-black/60 border border-white/15 px-3 py-2 text-sm font-mono focus:outline-none focus:border-venus"
@@ -105,10 +112,12 @@ export default function VolunteerForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={3}
+          maxLength={4000}
           placeholder="What can you help with?"
           className="w-full bg-black/60 border border-white/15 px-3 py-2 text-sm font-mono focus:outline-none focus:border-venus placeholder:text-gray-600"
         />
       </div>
+      <TurnstileField onToken={setTurnstileToken} />
       <button
         type="submit"
         disabled={status === 'loading'}

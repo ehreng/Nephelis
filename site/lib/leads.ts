@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { escapeHtml } from '@/lib/security';
 
 export type LeadTag =
   | 'crew-signal'
@@ -109,6 +110,7 @@ export async function autoReply(opts: {
 }
 
 export function crewSignalAutoReply(email: string) {
+  const safeEmail = escapeHtml(email);
   return {
     subject: 'You are on the Nephelis crew signal list',
     html: `
@@ -120,18 +122,20 @@ export function crewSignalAutoReply(email: string) {
         <li>See the public <a href="https://nephelisindustries.com/roadmap">Roadmap</a></li>
         <li>Reserve a payload slot: <a href="https://nephelisindustries.com/#funding">Sponsor</a></li>
       </ul>
-      <p style="color:#888;font-size:12px">Confirmed for: ${email}</p>
+      <p style="color:#888;font-size:12px">Confirmed for: ${safeEmail}</p>
     `,
     text: `Welcome to Project AETHER.\n\nThanks for subscribing. Low-volume mission updates only.\n\nUpdates: https://nephelisindustries.com/updates\nRoadmap: https://nephelisindustries.com/roadmap\nSponsor: https://nephelisindustries.com/#funding\n`,
   };
 }
 
 export function reserveInterestAutoReply(name: string, tierLabel: string) {
+  const safeName = escapeHtml(name);
+  const safeTier = escapeHtml(tierLabel);
   return {
     subject: `Nephelis: we received your interest — ${tierLabel}`,
     html: `
-      <h2>Transmission received, ${name}</h2>
-      <p>Thanks for interest in <strong>${tierLabel}</strong>.</p>
+      <h2>Transmission received, ${safeName}</h2>
+      <p>Thanks for interest in <strong>${safeTier}</strong>.</p>
       <p>What happens next:</p>
       <ol>
         <li>Complete payment (if you haven't) to lock your slot.</li>
@@ -145,11 +149,13 @@ export function reserveInterestAutoReply(name: string, tierLabel: string) {
 }
 
 export function paidAutoReply(name: string, tierLabel: string) {
+  const safeName = escapeHtml(name);
+  const safeTier = escapeHtml(tierLabel);
   return {
     subject: `Nephelis: payment confirmed — ${tierLabel}`,
     html: `
-      <h2>You're on the flight, ${name}</h2>
-      <p>Payment confirmed for <strong>${tierLabel}</strong>.</p>
+      <h2>You're on the flight, ${safeName}</h2>
+      <p>Payment confirmed for <strong>${safeTier}</strong>.</p>
       <p>We'll follow up with:</p>
       <ul>
         <li>Name spelling / engraving confirmation (Tier 1)</li>
@@ -163,10 +169,11 @@ export function paidAutoReply(name: string, tierLabel: string) {
 }
 
 export function volunteerAutoReply(name: string) {
+  const safeName = escapeHtml(name);
   return {
     subject: 'Nephelis: volunteer signal received',
     html: `
-      <h2>Thanks for volunteering, ${name}</h2>
+      <h2>Thanks for volunteering, ${safeName}</h2>
       <p>Start from the GitHub repo and contributing guide. Review is asynchronous.</p>
       <p>Meanwhile:</p>
       <ul>

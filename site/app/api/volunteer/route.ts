@@ -5,6 +5,15 @@ import {
   notifyTeam,
   volunteerAutoReply,
 } from '@/lib/leads';
+import {
+  FIELD_LIMITS,
+  escapeHtml,
+  guardPublicForm,
+  normalizeEmail,
+  readJsonObject,
+  readOptionalString,
+  readRequiredString,
+} from '@/lib/security';
 
 const SKILL_LABELS = [
   'structures',
@@ -20,16 +29,32 @@ const SKILL_LABELS = [
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const name = String(body.name || '').trim();
-    const email = String(body.email || '').trim();
-    const message = String(body.message || '').trim();
+    const body = await readJsonObject(request);
+    if (!body) {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
+
+    const guard = await guardPublicForm(request, body, 'volunteer');
+    if (!guard.ok) {
+      if (guard.silent) return NextResponse.json({ success: true });
+      const headers = guard.retryAfterSec
+        ? { 'Retry-After': String(guard.retryAfterSec) }
+        : undefined;
+      return NextResponse.json({ error: guard.error }, { status: guard.status, headers });
+    }
+
+    const name = readRequiredString(body.name, FIELD_LIMITS.name);
+    const email = normalizeEmail(body.email);
+    const message = readOptionalString(body.message, FIELD_LIMITS.message);
     const skills: string[] = Array.isArray(body.skills)
-      ? body.skills.map(String).filter((s: string) => (SKILL_LABELS as readonly string[]).includes(s))
+      ? body.skills
+          .map(String)
+          .filter((s: string) => (SKILL_LABELS as readonly string[]).includes(s))
+          .slice(0, SKILL_LABELS.length)
       : [];
 
-    if (!name || !email) {
-      return NextResponse.json({ error: 'Name and email are required' }, { status: 400 });
+    if (!name || !email || message == null) {
+      return NextResponse.json({ error: 'Valid name and email are required' }, { status: 400 });
     }
 
     await addToAudience({
@@ -39,6 +64,10 @@ export async function POST(request: NextRequest) {
     });
 
     const skillsLine = skills.length ? skills.join(', ') : 'unspecified';
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeMessage = escapeHtml(message);
+    const safeSkills = escapeHtml(skillsLine);
 
     const team = await notifyTeam({
       fromKind: 'crew',
@@ -46,11 +75,11 @@ export async function POST(request: NextRequest) {
       subject: `Volunteer: ${name} [${skillsLine}]`,
       html: `
         <h2>New Volunteer</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Skills:</strong> ${skillsLine}</p>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
+        <p><strong>Skills:</strong> ${safeSkills}</p>
         <p><strong>Message:</strong></p>
-        <pre style="white-space:pre-wrap">${message || '(none)'}</pre>
+        <pre style="white-space:pre-wrap">${safeMessage || '(none)'}</pre>
         <p><strong>At:</strong> ${new Date().toISOString()}</p>
       `,
       text: `Volunteer: ${name}\nEmail: ${email}\nSkills: ${skillsLine}\n\n${message}\n`,

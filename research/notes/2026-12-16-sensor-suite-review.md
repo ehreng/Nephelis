@@ -3,7 +3,7 @@
 **Date:** 2026-12-16
 **Reviewer:** Grok (agent) — independent review, proposal only; founder merges
 **Scope:** `site/content/data/sensor-suite.json` (v0.1, 2026-11-16), `docs/sensor-suite-baseline.md`, coupling to `site/content/data/power-budget.json` (v1.0)
-**Status:** Review note. **No baseline numbers changed** in this PR (see "Why the JSON is unchanged").
+**Status:** Review note. **No baseline instrument numbers changed** (see "Why the JSON is unchanged"). Companion power-closure trade options: [`2026-12-16-sensor-power-closure-trade.md`](./2026-12-16-sensor-power-closure-trade.md).
 
 All numbers below are class estimates from published sources. Nothing here is a vendor selection, and no NASA instrument is claimed for AETHER. TRL values stay **class guesses**.
 
@@ -49,18 +49,20 @@ Science mass (sum of instrument lines):
 | B. Published AFN + ORIGIN + mini TLS | 800 | 4,600 | 11,600 | 400 | 700 | **18,100 g** |
 | C. LDMS dropped; MEMS-A aerosol analyzer instead (different science) | 800 | 1200 | 340 | 400 | 700 | **3,440 g** |
 
-All cases still fit inside the 40–55 kg gondola line in `mass-budget.json` (structure/thermal/comms 24–32 kg leaves 8–31 kg), so mass is not the binding constraint. Case B leaves the least contingency.
+Against the `40–55 kg` gondola line in `mass-budget.json` and `24–32 kg` bus (`structure_thermal_comms`), available space for science + contingency spans `8 kg` (`40 − 32`, tight corner) to `31 kg` (`55 − 24`, loose corner). Baseline (`7.60 kg`, residual `+0.40 to +23.40 kg`) and Case C (`3.44 kg`, residual `+4.56 to +27.56 kg`) fit across the entire envelope. Cases A (`14.70 kg`, residual `−6.70 to +16.30 kg`) and B (`18.10 kg`, residual `−10.10 to +12.90 kg`) exceed the `40 kg` floor when paired with a `32 kg` bus (`46.70 kg` and `50.10 kg` before contingency) and require allocating toward the `55 kg` upper bound (or holding bus mass below `25.3 kg` / `21.9 kg`). Mass is therefore tight at the `40 kg` floor for ORIGIN-class growth, while power remains the immediate hard break on the baseline `28 W` patch.
 
-Float-day science average (`Σ power_w × duty_float_day`, duties unchanged):
+Float-day science average (`Σ power_w × duty_float_day`, duties unchanged; non-science bus loads in `power-budget.json` sum to **5.10 W** — `2.50` avionics + `0.80` UHF + `0.30` thermal + `1.50` margin):
 
 | Case | Science avg W | Float-day bus avg W (baseline 8.04) |
 |------|--------------:|-----------------------------------:|
-| Baseline v0 | 3.04 | 8.04 |
-| AFN at 40 W | 12.04 | 17.04 |
-| AFN 40 W + ORIGIN 36 W | 14.28 | 19.28 |
-| AFN 40 W, AFN duty cut to 8% | 5.24 | 10.24 |
+| Baseline v0 | 2.94 | 8.04 |
+| AFN at 40 W | 11.94 | 17.04 |
+| AFN 40 W + ORIGIN 36 W | 14.18 | 19.28 |
+| AFN 40 W, AFN duty cut to 8% | 5.14 | 10.24 |
 
-Power v1 closes the dayside at ~14 W average generation against ~12 W needed (load + night recharge), with "thin margin" (`docs/power-budget-v1.md`). **With the published AFN operating power the float-day budget does not close** unless AFN duty drops to roughly 8% or less, thermal stabilization is redesigned, or generation grows. This is the main engineering finding.
+*(Arithmetic audit correction: v0 `sensor-suite.json` previously stored `derived.science_avg_w_float_day = 3.04`, off by +0.10 W from `4.0×0.25 + 3.5×0.20 + 8.0×0.08 + 0.8×0.50 + 2.5×0.04 + 2.5×0.04 = 2.94 W`; fixed in `sensor-suite.json` and guarded in `validate-content.mjs`.)*
+
+Power v1 closes the dayside at ~14 W average generation against ~12.3 W needed (8.04 W load + 4.24 W night recharge), with "thin margin" (`docs/power-budget-v1.md`). **With the published AFN operating power the float-day budget does not close** unless AFN duty drops well below 8% (≤4% at baseline solar), thermal stabilization is redesigned, or generation grows. This is the main engineering finding. See [`2026-12-16-sensor-power-closure-trade.md`](./2026-12-16-sensor-power-closure-trade.md) for closed-form closure options.
 
 Float-night: the AFN keep-alive line is 4.0 W × 0.05. If the AFN's thermal stabilization dominates its 40 W, night keep-alive could also be higher; not quantified here because no published standby figure was found.
 
@@ -72,13 +74,15 @@ Float-night: the AFN keep-alive line is 4.0 W × 0.05. If the AFN's thermal stab
 
 ## 5. Proposed deltas (for founder decision)
 
-1. **AFN power:** 4.0 W → ~40 W operating [S1, S4], and cut day duty from 25% to ≤8%, *or* document a thermal-stabilization redesign that reaches ~4 W.
+See [`2026-12-16-sensor-power-closure-trade.md`](./2026-12-16-sensor-power-closure-trade.md) for four closed-form trade options built from these deltas:
+
+1. **AFN power:** 4.0 W → ~40 W operating [S1, S4], and cut day duty from 25% to ≤4% (or grow solar), *or* document a thermal-stabilization redesign that reaches ~4 W.
 2. **AFN mass:** 1800 g → ~800–1000 g [S1, S4] (baseline is conservative; optional).
 3. **MS:** either keep LDMS and move to ~11.6 kg / ~36 W [S2], or rename the line to a MEMS aerosol analyzer class (~340 g / 1–4 W) [S1] and accept the different science (elemental ions, not organics by mass spectrum).
 4. **TLS:** keep 1200 g / 3.5 W only if scoped as single-channel compact TLS [S5, S6]; if multi-channel mini TLS, ~4.6 kg / ~14 W avg [S1]. Change heritage from "DAVINCI VTLS class" to "compact single-channel TLS class" if the former.
 5. **Met:** optional mass trim 400 g → ~100–200 g [S1]; TRL guess 7 → 6 if "class" means a Venus-cloud-qualified package.
 6. **Cameras:** mass can drop to ~250 g each incl. lens and window [S9]; power stays a placeholder until a datasheet with watts is cited.
-7. After any watt change: update `power-budget.json` float_day (and float_night AFN keep-alive) and run `cd site && pnpm check:power`.
+7. After any watt change: update `power-budget.json` float_day (and float_night AFN keep-alive) and run `cd site && pnpm validate:content && pnpm check:power`.
 
 ## 6. Verification
 

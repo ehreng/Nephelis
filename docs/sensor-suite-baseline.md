@@ -1,7 +1,7 @@
 # Sensor suite baseline v0.1
 
 **Status:** Architecture estimates — **not** selected flight hardware  
-**Date:** 2026-11-16  
+**Date:** 2026-11-16 (review links & derived-sum fix 2026-12-16)  
 **Source of truth:** `site/content/data/sensor-suite.json`  
 **Task:** `sensor-suite-baseline` (closed at v0)  
 **Power:** `docs/power-budget-v1.md` · **Comms:** `docs/comms-link-v0.md`
@@ -32,7 +32,7 @@ The bay is the gondola. It is not a 1 kg pod.
 
 TRL is a **class guess**, not a flight unit. Image kilobytes are produced; they sit behind science in the downlink queue (`comms-link.json`).
 
-Science day-average load ≈ **3.0 W**. Full float-day bus (avionics + UHF + thermal + margin) ≈ **8.0 W**. See power v1.
+Science day-average load = **2.94 W** (~2.9 W). Full float-day bus (avionics + UHF + thermal + margin = 5.10 W) = **8.04 W**. See power v1.
 
 ## What this is not
 
@@ -49,7 +49,7 @@ Science day-average load ≈ **3.0 W**. Full float-day bus (avionics + UHF + the
 
 ## Independent review (2026-12-16, Issue #47)
 
-A cited review is in [`research/notes/2026-12-16-sensor-suite-review.md`](../research/notes/2026-12-16-sensor-suite-review.md). The v0 numbers above are unchanged pending a founder decision. Headline findings:
+A cited review is in [`research/notes/2026-12-16-sensor-suite-review.md`](../research/notes/2026-12-16-sensor-suite-review.md), with closed-form power-closure trade options for founder decision in [`research/notes/2026-12-16-sensor-power-closure-trade.md`](../research/notes/2026-12-16-sensor-power-closure-trade.md). The v0 instrument numbers above are unchanged pending a founder decision. Headline findings:
 
 | ID | v0 g / W | Published class reference | Review |
 |----|---------:|---------------------------|--------|

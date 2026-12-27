@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-07-09T00:00:00.000Z",
+  "updated_at": "2026-12-16T00:00:00.000Z",
   "risks": [
     {
       "id": "R-01",
@@ -63,12 +63,12 @@
     },
     {
       "id": "R-07",
-      "title": "Sensor mass growth eats float margin",
+      "title": "Sensor power and mass growth threaten float-day closure",
       "category": "hardware",
-      "likelihood": "medium",
-      "impact": "medium",
+      "likelihood": "high",
+      "impact": "high",
       "status": "open",
-      "mitigation": "Hard mass caps in mass-budget.json; descope ladder documented",
+      "mitigation": "Issue #47 review flagged published AFN (40 W) and ORIGIN-class LDMS (36 W / 11.6 kg) vs v0 estimates: power breaks v1 dayside closure, and 14.70 kg ORIGIN-class science across the 40–55 kg gondola × 24–32 kg bus box leaves a full-box residual of −6.70 to +16.30 kg (tight-corner 14.70 + 32 = 46.70 kg vs 40 kg floor, requiring gondola ≥46.70 kg at 32 kg bus or bus ≤25.30 kg at the 40 kg floor for a non-negative residual). Four trade options (1: duty cut + MEMS-A swap; 2: event-driven LDMS + mutual-exclusion peak scheduling; 3: ~55 W polar patch growth; 4: unverified AFN thermal redesign) are logged in research/notes/2026-12-16-sensor-power-closure-trade.md for founder decision.",
       "owner": "science"
     }
   ]

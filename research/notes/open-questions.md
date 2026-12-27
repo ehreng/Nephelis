@@ -9,10 +9,10 @@ Tracked also in `docs/conops-v0.9.md` §8 and `docs/requirements-baseline-v0.9.m
 - [ ] Final heatshield mass and geometry trade
 - [ ] Inflation gas budget vs. acid-protection mass
 - [x] CubeSat relay vs. carrier-provided comms vs DTE descope — **baseline: 3U store-and-forward** (`docs/comms-link-v0.md`). Carrier/DTE remains a descope, not closed.
-- [x] Power budget at float (solar vs duty cycle) with numbers in mass-budget or new power.json — **v1:** ~8 W day / 3.6 W night, 28 W peak patch, 400 Wh battery. Thin dayside margin.
+- [ ] Power budget at float (solar vs duty cycle) — **v1 baseline written** (`8.04 W` day / `3.60 W` night, 28 W peak patch, 400 Wh battery), **reopened by Issue #47**: published AFN (`40 W`) and ORIGIN-class LDMS (`36 W / 11.6 kg`) break v1 dayside closure and leave a `−6.70 to +16.30 kg` full-box gondola residual (`−6.70 kg` at the `40 kg` floor / `32 kg` bus); four trade options logged in `research/notes/2026-12-16-sensor-power-closure-trade.md` pending founder selection.
 - [ ] Parachute vs aero-only decelerator architecture
 - [ ] Entry sequence timing table from thermal/trajectory analysis
-- [x] Daily science downlink volume (Mb/day) after link study — **v0 estimate:** ~0.3 / 1.8 / 9.6 MB/day far/typical/close (`comms-link.json`). Not a closed budget.
+- [x] Daily science downlink volume (Mb/day) after link study — **v0 estimate:** ~0.3 / 1.8 / 9.6 MB/day far/typical/close (`comms-link.json`). Not a closed budget; align `sensor-suite.json` chemistry total (1.8 MB/day) with `comms-link.json` `chem_day` (1.2 MB/day) after #47 duty choice.
 
 ## Program
 

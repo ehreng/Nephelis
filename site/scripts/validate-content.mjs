@@ -68,7 +68,8 @@ for (const f of readdirSync(dataDir)) {
 // Cross-file hygiene for new baselines
 try {
   const suite = JSON.parse(readFileSync(join(dataDir, 'sensor-suite.json'), 'utf8'));
-  const sumG = (suite.instruments || []).reduce((s, i) => s + (i.mass_g || 0), 0);
+  const instruments = suite.instruments || [];
+  const sumG = instruments.reduce((s, i) => s + (i.mass_g || 0), 0);
   const kg = Math.round((sumG / 1000) * 10) / 10;
   if (Math.abs(kg - suite.gondola.science_sum_kg) > 0.15) {
     failed += 1;
@@ -77,6 +78,71 @@ try {
     );
   } else {
     console.log(`OK   sensor-suite science mass ${kg} kg`);
+  }
+
+  if (suite.derived?.science_mass_g != null && Math.abs(sumG - suite.derived.science_mass_g) > 1) {
+    failed += 1;
+    console.error(
+      `FAIL sensor-suite: derived.science_mass_g ${suite.derived.science_mass_g} != computed ${sumG} g`
+    );
+  }
+
+  const avgW =
+    Math.round(
+      instruments.reduce((s, i) => s + (i.power_w || 0) * (i.duty_float_day || 0), 0) * 100
+    ) / 100;
+  if (
+    suite.derived?.science_avg_w_float_day != null &&
+    Math.abs(avgW - suite.derived.science_avg_w_float_day) > 0.02
+  ) {
+    failed += 1;
+    console.error(
+      `FAIL sensor-suite: derived.science_avg_w_float_day ${suite.derived.science_avg_w_float_day} != computed ${avgW} W`
+    );
+  } else {
+    console.log(`OK   sensor-suite float-day science avg ${avgW} W`);
+  }
+
+  const dataNoImg = instruments
+    .filter((i) => i.class !== 'imagery')
+    .reduce((s, i) => s + (i.data_kb_day_est || 0), 0);
+  if (
+    suite.derived?.science_data_kb_day_no_images != null &&
+    Math.abs(dataNoImg - suite.derived.science_data_kb_day_no_images) > 1
+  ) {
+    failed += 1;
+    console.error(
+      `FAIL sensor-suite: derived.science_data_kb_day_no_images ${suite.derived.science_data_kb_day_no_images} != computed ${dataNoImg} kb/day`
+    );
+  }
+
+  const power = JSON.parse(readFileSync(join(dataDir, 'power-budget.json'), 'utf8'));
+  const floatDay = (power.modes || []).find((m) => m.id === 'float_day');
+  if (floatDay) {
+    let syncFailed = 0;
+    const loadsById = new Map((floatDay.loads || []).map((l) => [l.id, l]));
+    for (const inst of instruments) {
+      const load = loadsById.get(inst.id);
+      if (!load) {
+        failed += 1;
+        syncFailed += 1;
+        console.error(`FAIL power-budget/sensor-suite: missing float_day load for ${inst.id}`);
+      } else if (
+        Math.abs(load.power_w - inst.power_w) > 0.01 ||
+        Math.abs(load.duty - inst.duty_float_day) > 0.001
+      ) {
+        failed += 1;
+        syncFailed += 1;
+        console.error(
+          `FAIL power-budget/sensor-suite mismatch for ${inst.id}: power-budget (${load.power_w} W @ ${load.duty}) != sensor-suite (${inst.power_w} W @ ${inst.duty_float_day})`
+        );
+      }
+    }
+    if (syncFailed === 0) {
+      console.log(
+        `OK   power-budget float_day synced with sensor-suite (${instruments.length} instruments)`
+      );
+    }
   }
 } catch (err) {
   failed += 1;

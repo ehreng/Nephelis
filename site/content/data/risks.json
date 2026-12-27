@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-07-09T00:00:00.000Z",
+  "updated_at": "2026-12-16T00:00:00.000Z",
   "risks": [
     {
       "id": "R-01",
@@ -63,12 +63,12 @@
     },
     {
       "id": "R-07",
-      "title": "Sensor mass growth eats float margin",
+      "title": "Sensor mass and operating/peak power growth break float or energy closure",
       "category": "hardware",
-      "likelihood": "medium",
-      "impact": "medium",
+      "likelihood": "high",
+      "impact": "high",
       "status": "open",
-      "mitigation": "Hard mass caps in mass-budget.json; descope ladder documented",
+      "mitigation": "Hard mass caps in mass-budget.json; Issue #47 audit flagged published AFN (~40 W) and ORIGIN (~36 W, 11.6 kg) vs 14 W avg / 28 W peak solar — close via strict duty caps (<=5% AFN / <=2% MS, non-simultaneous), thermal redesign, MEMS-A descope, or larger polar patch",
       "owner": "science"
     }
   ]

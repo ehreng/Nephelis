@@ -447,9 +447,10 @@ function runDeterministicGates(writtenFiles: string[]): {
     };
   }
 
+  // `pnpm ci` is a built-in (unimplemented) command; `run ci` executes the site script.
   const validationCmd = SKIP_FULL_CI
     ? "pnpm --dir site validate:content && pnpm --dir site exec tsc --noEmit"
-    : "pnpm --dir site validate:content && pnpm --dir site ci";
+    : "pnpm --dir site validate:content && pnpm --dir site run ci";
 
   try {
     const out = execSync(validationCmd, {
@@ -897,6 +898,7 @@ async function main() {
       console.warn(
         "  [gate:fail] Returning deterministic failure logs to Gemini..."
       );
+      console.error(gate.logs);
       feedbackHistory = `Deterministic Validation Failed:\n${gate.logs}`;
       continue;
     }
@@ -990,7 +992,7 @@ async function main() {
     "- Claims & live-Stripe drift linter (`0` violations)",
     SKIP_FULL_CI
       ? "- `pnpm --dir site validate:content` & `tsc --noEmit`"
-      : "- `pnpm --dir site validate:content` & `pnpm --dir site ci` (`check:mass`, `check:power`, `typecheck`, `lint`, `build`)",
+      : "- `pnpm --dir site validate:content` & `pnpm --dir site run ci` (`check:mass`, `check:power`, `typecheck`, `lint`, `build`)",
   ].join("\n");
 
   fs.writeFileSync(prBodyPath, prBody, "utf8");

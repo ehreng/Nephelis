@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
+import SiteAnalytics from "@/components/SiteAnalytics";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nephelisindustries.com";
 const GA_MEASUREMENT_ID = "G-0D5C7VZD35";
@@ -137,6 +138,7 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
+        <SiteAnalytics />
       </body>
     </html>
   );

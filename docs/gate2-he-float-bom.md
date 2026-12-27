@@ -115,3 +115,19 @@ Reuse `docs/gate3-telemetry-schema.md` (AETHER-G3/1) with at least `MET.T` and `
 - Program plan: `docs/program-gates.md`
 - Sequence: `docs/ground-test-sequence.md`
 - Gate 3 schema: `docs/gate3-telemetry-schema.md`
+
+---
+
+## Cited paper BOM and buoyancy trade (2026-12-17, Issue #46)
+
+A cited update is in [`research/notes/2026-12-17-gate2-he-float-bom.md`](../research/notes/2026-12-17-gate2-he-float-bom.md). It is paper only: nothing was bought, and no RFQ or vendor contact was made. The scale, BOM IDs, procedure stub, and exit criteria above are unchanged. **One procedure item is flagged for founder review** (superpressure, below).
+
+| Topic | 2026-11-24 doc | Cited check (2026-12-17) |
+|-------|----------------|--------------------------|
+| Static lift, Ø 1.2 m | ~1.0 kg (~1.1 kg/m³ × 0.9 m³) | Sea level ISA: 1.056 kg/m³ → **0.955 kg**. SLC ~1,300 m: 0.930 kg/m³ → **0.842 kg** (~12% less than sea level) |
+| Lift closure at SLC | envelope < 400 g, payload ≤ 400 g | 1 mil closes in every case checked (+115 to +455 g free lift). **2 mil with a 400 g payload does not close** (−127 g at SLC ISA) |
+| Superpressure in stub | +1 to +3 kPa | 1 mil Ø 1.2 m hoop stress: +1 kPa ≈ yield (12 MPa), **+3 kPa = 35 MPa, above break (21 MPa)** (Chemours FEP film bulletin). Proposed first-run cap ≤ ~500 Pa, pending review |
+| Film format | ~7 m² order | Only priced 1 mil found is 24 × 12 in sheets ($12.00, Scientific Commodities). Gores are 74 in pole-to-pole, so sheets add cross-seams. A 24 in roll is preferred; price not verified |
+| Cost roll-up (15% contingency) | hardware ~$600–3,700; with converter ~$3k–15k; loaded $15–60k | **Low ≈ $840 / nominal ≈ $3,280 / high ≈ $14,870**. Hardware, gas, and instruments excluding seaming labour and venue: $728–1,932. Consistent with the earlier ROM; loaded range unchanged |
+
+Open human decisions: indoor bay vs outdoor tethered venue; test altitude (plan for SLC ~1,300 m); Ø 1.2 m / 1 mil vs Ø 1.5 m / 2 mil; first-run superpressure cap; film sheets vs roll; volunteer seamer vs converter.

@@ -14,7 +14,7 @@ Closes the honesty gap on `/#bay`. Public class names (AFN, TLS, aerosol MS, met
 |-------|------|
 | Science instruments | **7.6 kg** |
 | Structure / thermal / UHF / harness | 24–32 kg |
-| Contingency | 8–15 kg |
+| Contingency | 8.4–15.4 kg |
 | **Bay total** | **40–55 kg** (mass-budget gondola line) |
 
 The bay is the gondola. It is not a 1 kg pod.
@@ -32,7 +32,7 @@ The bay is the gondola. It is not a 1 kg pod.
 
 TRL is a **class guess**, not a flight unit. Image kilobytes are produced; they sit behind science in the downlink queue (`comms-link.json`).
 
-Science day-average load ≈ **3.0 W**. Full float-day bus (avionics + UHF + thermal + margin) ≈ **8.0 W**. See power v1.
+Science day-average load = **2.94 W** (`1.00 + 0.70 + 0.64 + 0.40 + 0.10 + 0.10`). Full float-day bus (science + avionics + UHF + thermal + margin) = **8.04 W**. See power v1.
 
 ## What this is not
 
@@ -43,13 +43,13 @@ Science day-average load ≈ **3.0 W**. Full float-day bus (avionics + UHF + the
 
 ## Next
 
-1. Independent review of the grams/watts (claimable GitHub issue).
+1. Founder review of the Issue #47 provisional closure default in `research/notes/2026-12-16-sensor-power-closure-trade.md`. v0 instrument rows stay frozen until that decision.
 2. Named sensor lab still TBD (`partners.json` `p-sensor-lab`).
 3. Gate 3 mock: one camera + one T/P channel + cyan ring + one stored packet.
 
 ## Independent review (2026-12-16, Issue #47)
 
-A cited review is in [`research/notes/2026-12-16-sensor-suite-review.md`](../research/notes/2026-12-16-sensor-suite-review.md). The v0 numbers above are unchanged pending a founder decision. Headline findings:
+A cited review is in [`research/notes/2026-12-16-sensor-suite-review.md`](../research/notes/2026-12-16-sensor-suite-review.md). The closed-form trade and provisional default are in [`research/notes/2026-12-16-sensor-power-closure-trade.md`](../research/notes/2026-12-16-sensor-power-closure-trade.md). The v0 instrument grams/watts/duties above are unchanged. Headline findings:
 
 | ID | v0 g / W | Published class reference | Review |
 |----|---------:|---------------------------|--------|
@@ -60,3 +60,5 @@ A cited review is in [`research/notes/2026-12-16-sensor-suite-review.md`](../res
 | `cam_*` | 350 / 2.5 each | Space 4K camera 140–250 g incl. lens (Redwire ARGUS flysheet, 2023) | Mass conservative; power unverified |
 
 TRL values remain class guesses.
+
+**Provisional default (proposal only):** keep organics LDMS and AFN; cap AFN at 5% day / 0% night and ORIGIN at 2% day; never run them together; hold the 28 W patch and 40–55 kg gondola until ground tests say otherwise. Change-course criteria are in the trade note.

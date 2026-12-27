@@ -40,7 +40,7 @@
       "name": "Gondola + sensor suite",
       "mass_kg_min": 40,
       "mass_kg_max": 55,
-      "notes": "Flush black bay. Science ~8 kg (sensor-suite.json); structure/thermal/UHF/harness fill the rest."
+      "notes": "Flush black bay (40–55 kg). Science 7.6 kg + 24–32 kg structure/thermal/UHF/harness + 8.4–15.4 kg contingency (sensor-suite.json)."
     },
     {
       "id": "avionics",

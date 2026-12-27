@@ -11,6 +11,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const budget = JSON.parse(
   readFileSync(join(__dirname, '../content/data/power-budget.json'), 'utf8')
 );
+const suite = JSON.parse(
+  readFileSync(join(__dirname, '../content/data/sensor-suite.json'), 'utf8')
+);
 
 let failed = 0;
 
@@ -38,6 +41,52 @@ for (const mode of budget.modes || []) {
     } else {
       console.log(`         stored derived_avg_w=${stored} OK`);
     }
+  }
+}
+
+const floatDay = (budget.modes || []).find((m) => m.id === 'float_day');
+const floatNight = (budget.modes || []).find((m) => m.id === 'float_night');
+const nightLoadMap = { met: 'met_low', afn: 'afn_keep' };
+
+if (floatDay) {
+  const dayLoads = new Map((floatDay.loads || []).map((l) => [l.id, l]));
+  const nightLoads = new Map((floatNight?.loads || []).map((l) => [l.id, l]));
+  let syncFailed = 0;
+  for (const ins of suite.instruments || []) {
+    const dLoad = dayLoads.get(ins.id);
+    if (!dLoad) {
+      console.error(`FAIL float_day: missing sensor-suite instrument "${ins.id}"`);
+      failed += 1;
+      syncFailed += 1;
+      continue;
+    }
+    if (
+      Math.abs(dLoad.power_w - ins.power_w) > 0.01 ||
+      Math.abs(dLoad.duty - ins.duty_float_day) > 0.001
+    ) {
+      console.error(
+        `FAIL float_day/${ins.id}: power/duty (${dLoad.power_w} W × ${dLoad.duty}) != sensor-suite.json (${ins.power_w} W × ${ins.duty_float_day})`
+      );
+      failed += 1;
+      syncFailed += 1;
+    }
+    const nightId = nightLoadMap[ins.id];
+    const nLoad = nightId ? nightLoads.get(nightId) : null;
+    if (nLoad && ins.duty_float_night != null) {
+      if (
+        Math.abs(nLoad.power_w - ins.power_w) > 0.01 ||
+        Math.abs(nLoad.duty - ins.duty_float_night) > 0.001
+      ) {
+        console.error(
+          `FAIL float_night/${nightId}: power/duty (${nLoad.power_w} W × ${nLoad.duty}) != sensor-suite.json (${ins.power_w} W × ${ins.duty_float_night})`
+        );
+        failed += 1;
+        syncFailed += 1;
+      }
+    }
+  }
+  if (syncFailed === 0) {
+    console.log('\n  sensor-suite.json <-> power-budget.json sync: OK');
   }
 }
 

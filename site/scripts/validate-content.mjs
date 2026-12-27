@@ -68,7 +68,9 @@ for (const f of readdirSync(dataDir)) {
 // Cross-file hygiene for new baselines
 try {
   const suite = JSON.parse(readFileSync(join(dataDir, 'sensor-suite.json'), 'utf8'));
-  const sumG = (suite.instruments || []).reduce((s, i) => s + (i.mass_g || 0), 0);
+  const massBudget = JSON.parse(readFileSync(join(dataDir, 'mass-budget.json'), 'utf8'));
+  const instruments = suite.instruments || [];
+  const sumG = instruments.reduce((s, i) => s + (i.mass_g || 0), 0);
   const kg = Math.round((sumG / 1000) * 10) / 10;
   if (Math.abs(kg - suite.gondola.science_sum_kg) > 0.15) {
     failed += 1;
@@ -77,6 +79,83 @@ try {
     );
   } else {
     console.log(`OK   sensor-suite science mass ${kg} kg`);
+  }
+
+  if (suite.derived?.science_mass_g != null && Math.abs(sumG - suite.derived.science_mass_g) > 1) {
+    failed += 1;
+    console.error(
+      `FAIL sensor-suite: derived.science_mass_g ${suite.derived.science_mass_g} != computed ${sumG} g`
+    );
+  }
+
+  const avgW =
+    Math.round(
+      instruments.reduce((s, i) => s + (i.power_w || 0) * (i.duty_float_day || 0), 0) * 100
+    ) / 100;
+  if (
+    suite.derived?.science_avg_w_float_day != null &&
+    Math.abs(avgW - suite.derived.science_avg_w_float_day) > 0.02
+  ) {
+    failed += 1;
+    console.error(
+      `FAIL sensor-suite: derived.science_avg_w_float_day ${suite.derived.science_avg_w_float_day} != computed ${avgW} W`
+    );
+  } else {
+    console.log(`OK   sensor-suite float-day science avg ${avgW} W`);
+  }
+
+  const dataNoImg = instruments
+    .filter((i) => i.class !== 'imagery')
+    .reduce((s, i) => s + (i.data_kb_day_est || 0), 0);
+  if (
+    suite.derived?.science_data_kb_day_no_images != null &&
+    Math.abs(dataNoImg - suite.derived.science_data_kb_day_no_images) > 1
+  ) {
+    failed += 1;
+    console.error(
+      `FAIL sensor-suite: derived.science_data_kb_day_no_images ${suite.derived.science_data_kb_day_no_images} != computed ${dataNoImg} kb/day`
+    );
+  }
+
+  const g = suite.gondola || {};
+  let gondolaOk = true;
+  if (g.structure_thermal_comms_kg_min != null && g.contingency_kg_min != null) {
+    const minSum = g.science_sum_kg + g.structure_thermal_comms_kg_min + g.contingency_kg_min;
+    if (Math.abs(minSum - g.total_kg_min) > 0.15) {
+      failed += 1;
+      gondolaOk = false;
+      console.error(
+        `FAIL sensor-suite: gondola min slices (${minSum.toFixed(1)} kg) != total_kg_min (${g.total_kg_min} kg)`
+      );
+    }
+  }
+  if (g.structure_thermal_comms_kg_max != null && g.contingency_kg_max != null) {
+    const maxSum = g.science_sum_kg + g.structure_thermal_comms_kg_max + g.contingency_kg_max;
+    if (Math.abs(maxSum - g.total_kg_max) > 0.15) {
+      failed += 1;
+      gondolaOk = false;
+      console.error(
+        `FAIL sensor-suite: gondola max slices (${maxSum.toFixed(1)} kg) != total_kg_max (${g.total_kg_max} kg)`
+      );
+    }
+  }
+  const mbGondola = (massBudget.elements || []).find((e) => e.id === 'gondola');
+  if (mbGondola) {
+    if (
+      Math.abs(mbGondola.mass_kg_min - g.total_kg_min) > 0.15 ||
+      Math.abs(mbGondola.mass_kg_max - g.total_kg_max) > 0.15
+    ) {
+      failed += 1;
+      gondolaOk = false;
+      console.error(
+        `FAIL sensor-suite <-> mass-budget: gondola total ${g.total_kg_min}–${g.total_kg_max} kg != mass-budget.json ${mbGondola.mass_kg_min}–${mbGondola.mass_kg_max} kg`
+      );
+    }
+  }
+  if (gondolaOk) {
+    console.log(
+      `OK   sensor-suite gondola slices ${g.total_kg_min}–${g.total_kg_max} kg`
+    );
   }
 } catch (err) {
   failed += 1;

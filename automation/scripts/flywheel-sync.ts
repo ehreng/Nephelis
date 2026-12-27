@@ -807,10 +807,93 @@ function selfCheck(): void {
     }
   });
 
+  check("detect open flywheel PR for issue", () => {
+    const hit = findOpenFlywheelPrForIssue("47", [
+      {
+        number: 92,
+        title: "docs(science): add Issue #47 power-closure trade",
+        body: "follow-on",
+        headRefName: "flywheel/1798358260978",
+      },
+    ]);
+    if (!hit || hit.number !== 92) throw new Error("missed Issue #47 title match");
+  });
+  check("detect flywheel branch named for issue", () => {
+    const hit = findOpenFlywheelPrForIssue("47", [
+      {
+        number: 93,
+        title: "docs(sensors): audit v0 baseline",
+        body: "Relates to #47",
+        headRefName: "flywheel/issue-47-1798359801146",
+      },
+    ]);
+    if (!hit || hit.number !== 93) throw new Error("missed issue-47 branch match");
+  });
+  check("ignore unrelated open PRs", () => {
+    const hit = findOpenFlywheelPrForIssue("47", [
+      {
+        number: 88,
+        title: "Harden the public website",
+        body: "ops auth",
+        headRefName: "cursor/harden-public-site-2b90",
+      },
+      {
+        number: 86,
+        title: "Review sensor-suite grams and watts (#47)",
+        body: "human review",
+        headRefName: "review/sensor-suite-47",
+      },
+    ]);
+    if (hit) throw new Error("matched a non-flywheel PR");
+  });
+
   if (failures.length) {
     throw new Error(`self-check failed (${failures.length})\n${failures.join("\n")}`);
   }
   console.log("[flywheel self-check] all guards passed");
+}
+
+type OpenPrSummary = {
+  number: number;
+  title: string;
+  body: string;
+  headRefName: string;
+};
+
+function issueMentioned(text: string, issueNumber: string): boolean {
+  const escaped = issueNumber.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:issue\\s*#?|#)${escaped}\\b`, "i").test(text);
+}
+
+function findOpenFlywheelPrForIssue(
+  issueNumber: string,
+  prs: OpenPrSummary[]
+): OpenPrSummary | undefined {
+  const n = issueNumber.trim();
+  if (!n) return undefined;
+  return prs.find((pr) => {
+    if (!pr.headRefName.startsWith("flywheel/")) return false;
+    if (pr.headRefName.startsWith(`flywheel/issue-${n}-`)) return true;
+    return issueMentioned(`${pr.title}\n${pr.body || ""}`, n);
+  });
+}
+
+function listOpenPullRequests(): OpenPrSummary[] {
+  const raw = execFileSync(
+    "gh",
+    [
+      "pr",
+      "list",
+      "--state",
+      "open",
+      "--limit",
+      "100",
+      "--json",
+      "number,title,body,headRefName",
+    ],
+    { cwd: REPO_ROOT, encoding: "utf8" }
+  );
+  return JSON.parse(raw) as OpenPrSummary[];
 }
 
 function chdirRepo(): void {
@@ -838,6 +921,20 @@ async function main() {
     throw new Error(
       "Working tree is dirty. Commit or stash local changes before launching flywheel-sync.ts."
     );
+  }
+
+  const issueNumber = process.env.ISSUE_NUMBER?.trim();
+  if (issueNumber && !DRY_RUN) {
+    const existing = findOpenFlywheelPrForIssue(
+      issueNumber,
+      listOpenPullRequests()
+    );
+    if (existing) {
+      console.log(
+        `[flywheel] Open PR #${existing.number} already covers issue #${issueNumber} (${existing.headRefName}). Skipping duplicate PR.`
+      );
+      return;
+    }
   }
 
   const agentsMd = fs.existsSync("AGENTS.md")
@@ -965,6 +1062,19 @@ async function main() {
     return;
   }
 
+  if (issueNumber && !DRY_RUN) {
+    const existing = findOpenFlywheelPrForIssue(
+      issueNumber,
+      listOpenPullRequests()
+    );
+    if (existing) {
+      console.log(
+        `[flywheel] Open PR #${existing.number} already covers issue #${issueNumber}. Skipping push and duplicate PR.`
+      );
+      return;
+    }
+  }
+
   execFileSync("git", ["push", "-u", "origin", branchName], {
     cwd: REPO_ROOT,
     stdio: "inherit",
@@ -991,7 +1101,7 @@ async function main() {
     "- Claims & live-Stripe drift linter (`0` violations)",
     SKIP_FULL_CI
       ? "- `pnpm --dir site validate:content` & `tsc --noEmit`"
-      : "- `pnpm --dir site validate:content` & `pnpm --dir site ci` (`check:mass`, `check:power`, `typecheck`, `lint`, `build`)",
+      : "- `pnpm --dir site run validate:content` & `pnpm --dir site run ci` (`check:mass`, `check:power`, `typecheck`, `lint`, `build`)",
   ].join("\n");
 
   fs.writeFileSync(prBodyPath, prBody, "utf8");

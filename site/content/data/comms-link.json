@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-16T00:00:00.000Z",
+  "updated_at": "2026-12-27T00:00:00.000Z",
   "version": "0.1",
   "status": "architecture estimate",
   "notes": "Store-and-forward. Probe talks UHF to the 3U as baseline. 3U CubeSat is a separate Venus orbiter (never on the sphere). Rates are MarCO/Iris-class order-of-magnitude, scaled by Venus–Earth range. Conjunction blackout still applies.",
@@ -74,7 +74,7 @@
       "name": "AFN + TLS + MS science (day)",
       "size_mb": 1.2,
       "priority": 2,
-      "notes": "Typical day of event-driven chemistry. Same-day at typical range."
+      "notes": "Typical day of event-driven chemistry; same-day at typical range. v0 sensor-suite.json AFN+TLS+MS sum is 1800 kB/day (1.8 MB/day; data_kb_day_est uses kilobytes matching met_day 0.15 MB); Issue #47 Option P capped AFN/LDMS duties reduce chemistry volume toward this 1.2 MB/day downlink slice."
     },
     {
       "id": "still_1080",

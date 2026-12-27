@@ -1,6 +1,6 @@
 # Program status — Project AETHER
 
-**Updated:** 2026-11-24
+**Updated:** 2026-12-27
 
 ## One-line status
 
@@ -11,6 +11,7 @@
 - Public site and interactive trajectory planner (illustrative)
 - Cloudseeker visual lock on the homepage (`/#bay`): cool-deck stills, campaign plate, bay science suite, payload vs VEGA / VLF / DAVINCI
 - Sensor suite baseline v0, power budget v1, CubeSat relay path (`/#relay`) with MB/day and download-time estimates
+- Independent Issue #47 sensor-suite review and float-day power/mass closure trade (`research/notes/2026-12-16-sensor-suite-review.md`, `research/notes/2026-12-16-sensor-power-closure-trade.md`) with **R-07** tracked in `risks.json` (v0/v1 rows frozen pending founder review and ground tests)
 - Gate 3 mock telemetry (`/api/telemetry/mock`)
 - Program gates 0–8 with KPIs, spend ranges, and make-vs-buy (`docs/program-gates.md`)
 - Gate 0 film RFQ package (vendors + labs named; ship-to still blocked)

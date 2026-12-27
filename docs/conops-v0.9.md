@@ -3,7 +3,7 @@
 **Mission:** Project AETHER / Cloudseeker  
 **Organization:** Nephelis Industries  
 **Document status:** Draft for internal use — not flight-certified  
-**Date:** 2026-07-09  
+**Date:** 2026-12-27 (updated from 2026-07-09)  
 **Target launch window:** ambitious 2029 class (not a locked date; backup 2030–31)  
 **Related:** `docs/requirements-baseline-v0.9.md`, `site/content/data/*`, tasks `conops-v1`
 
@@ -101,10 +101,10 @@ Numbers are design targets in `mass-budget.json` / `specs.json` — refine at PD
 | Item | Description |
 |------|-------------|
 | **Objective** | ≥30 days science + engineering telemetry |
-| **Orbit/motion** | Ride super-rotating winds; circumnavigation timescale ~**days** order (Venus zonal flow) |
+| **Orbit/motion** | Ride super-rotating winds; circumnavigation timescale ~**4–5 Earth days** (~50–60 h dark per night) |
 | **Science** | Imagery, met, aerosol/chem proxies, life-detection-class channels as equipped |
 | **Comms** | Store onboard → UHF to 3U CubeSat → X-band Earth. Typical **~1.8 MB/day** (`docs/comms-link-v0.md`). Conjunction stores. |
-| **Power** | Solar-primary; duty-cycle instruments to energy budget |
+| **Power** | Solar-primary (`docs/power-budget-v1.md`: 8.04 W day / 3.60 W night, 28 W peak polar patch, 400 Wh pack). Under Issue #47 / R-07 provisional Option P, high-power AFN and LDMS bursts run mutually exclusively in high-sun windows only (never in the last 10% of dayside). |
 | **Health** | Monitor pressure delta, leak rate, thermal, battery SOC |
 | **Contingencies** | Low power → science shed; leak → altitude/pressure management if any; comms loss → store until link |
 
@@ -154,11 +154,11 @@ Numbers are design targets in `mass-budget.json` / `specs.json` — refine at PD
 
 | Epoch | Approx |
 |-------|--------|
-| Launch | ambitious 2029 window class |
+| Launch | ambitious 2029 window class (backup 2030–31) |
 | Venus arrival | ~146 d TOF after launch (refine with ephemeris) |
 | Primary float | +0 to +30 d from inflate |
 | Extended float | +30 to +90 d |
-| Data release #1 | 2028-Q2 target |
+| Data release #1 | Within 6 months of EOM (2030–31+ per transfer window; aligned with MS-5 and `tasks.json`) |
 
 ---
 
@@ -188,6 +188,7 @@ Track in `research/notes/open-questions.md`.
 | Ver | Date | Notes |
 |-----|------|-------|
 | 0.9 | 2026-07-09 | First structured CONOPS from site data + war board |
+| 0.9.1 | 2026-12-27 | Sync Phase 6 power/night-duration with Power v1 / R-07 and align Data release #1 epoch with 2029/2030–31 transfer windows |
 | 1.0 | TBD | After PDR-lite + entry study inputs |
 
 **Next edit triggers:** `entry-corridor-study` results, inflation concept freeze, comms arch review.

@@ -2,7 +2,7 @@
 
 **Mission:** Project AETHER / Cloudseeker  
 **Status:** Draft baseline — TBDs explicit  
-**Date:** 2026-07-09  
+**Date:** 2026-12-27 (updated from 2026-07-09)  
 **Owner:** Mission systems (Nephelis)  
 **Related:** `docs/conops-v0.9.md`, `site/content/data/specs.json`, `mass-budget.json`, task `requirements-baseline`
 
@@ -47,7 +47,7 @@ IDs are stable for traceability; do not renumber casually.
 
 | ID | Requirement | Value / notes | Status |
 |----|-------------|-----------------|--------|
-| TRAJ-1 | Launch year window | **2030s** (window class; refine with transfer opportunities) | REQ |
+| TRAJ-1 | Launch year window | Ambitious **2029** window class (not locked); backup **2030–31** (`specs.json`, `timeline.json`) | REQ |
 | TRAJ-2 | Transfer concept | Direct Venus transfer from LEO-class injection | REQ |
 | TRAJ-3 | Design Δv budget (onboard/stage) | ~**2500 m/s** class | TBR |
 | TRAJ-4 | Design TOF | ~**140–150 days** order | TBR |
@@ -111,11 +111,11 @@ Source: `site/content/data/mass-budget.json`.
 
 | ID | Requirement | Value / notes | Status |
 |----|-------------|-----------------|--------|
-| PWR-1 | Primary power at float | Solar | REQ |
-| PWR-2 | Energy storage | Battery sized for night / duty cycle | REQ |
-| PWR-3 | Power budget document | Maintain living table (task `power-budget-v1`) | REQ |
+| PWR-1 | Primary power at float | Solar (v1: 28 W peak / ~14 W dayside avg polar patch; `docs/power-budget-v1.md`) | REQ |
+| PWR-2 | Energy storage | Battery sized for ~55 h design night inside a ~50–60 h Venus cloud-night class (v1: 400 Wh @ 50% DoD = 200 Wh usable; 198 Wh at 3.60 W × 55 h, 2 Wh dusk spare — a 60 h night at ~216 Wh does not close without load shed; dusk burst test required per R-07) | REQ |
+| PWR-3 | Power budget document | Maintain living table (`docs/power-budget-v1.md`, `power-budget.json`: 8.04 W day / 3.60 W night; reopened by Issue #47 / R-07) | REQ |
 | PWR-4 | Survival | Survive design cold/hot float cases | REQ / TBD |
-| PWR-5 | Cruise power | Positive or managed decay to entry | TBR |
+| PWR-5 | Cruise power | Positive or managed decay to entry (v1: 12 W peak body-mount vs 2.51 W avg load) | TBR |
 | THM-1 | Gondola thermal | Instruments within cal range during float | REQ |
 | THM-2 | Cruise thermal | Avionics within limits | REQ |
 
@@ -125,14 +125,14 @@ Source: `site/content/data/mass-budget.json`.
 
 | ID | Requirement | Value / notes | Status |
 |----|-------------|-----------------|--------|
-| COM-1 | Architecture | 3U relay and/or DTE hybrid | TBD freeze |
+| COM-1 | Architecture | Baseline: 3U CubeSat store-and-forward relay (UHF → 3U → X-band); carrier/DTE descope (`docs/comms-link-v0.md`) | TBR |
 | COM-2 | Store-and-forward | Gondola shall store data across outages | REQ |
 | COM-3 | Health telemetry | Heartbeat + critical house-keeping each contact | REQ |
-| COM-4 | Science volume | Daily volume **TBD Mb/day** after link study | TBD |
+| COM-4 | Science volume | v0 architecture estimate: ~0.3 / 1.8 / 9.6 MB/day far/typical/close (`comms-link.json`); closed link budget TBD | TBR |
 | COM-5 | Uplink | Command capability cruise + float (auth TBD) | REQ |
 | COM-6 | Security | Authenticated commanding if uplink enabled | REQ |
 | DATA-1 | Onboard storage | ≥ **TBD GB** with overwrite policy | TBD |
-| DATA-2 | Formats | Documented packet/schema in repo | REQ |
+| DATA-2 | Formats | Documented packet/schema in repo (`docs/gate3-telemetry-schema.md`) | REQ |
 | DATA-3 | Public release | Policy per task `data-rights-policy` | REQ |
 
 ---
@@ -165,7 +165,7 @@ Source: `site/content/data/mass-budget.json`.
 | SCI-6 | Resource | Fit within gondola mass/power (MASS-5, PWR) | REQ |
 | SCI-7 | Calibration | Ground cal plan before flight | REQ |
 
-Instrument list in `specs.json` matches `sensor-suite.json` baseline v0 (2026-11-16). Numbers are class estimates, not selected hardware.
+Instrument list in `specs.json` matches `sensor-suite.json` baseline v0 (2026-11-16). Numbers are class estimates, not selected hardware; see Issue #47 / `R-07` closure criteria in `research/notes/2026-12-16-sensor-power-closure-trade.md`.
 
 ---
 
@@ -224,7 +224,7 @@ Instrument list in `specs.json` matches `sensor-suite.json` baseline v0 (2026-11
 | Method | Examples |
 |--------|----------|
 | **Analysis** | Trajectory, entry heating, link budget, mass growth |
-| **Test** | Coupons, leak, inflation, vibe, TVAC, FSW hardware-in-loop |
+| **Test** | Film acid tests, leak, inflation, vibe, TVAC, dusk battery test, FSW hardware-in-loop |
 | **Inspection** | ICD compliance, config freezes |
 | **Demo** | Comms breadboard, solar power demo |
 
@@ -237,9 +237,9 @@ Full VCRM (verification cross-reference) → add at CDR-lite.
 | TBD | Owner | Needed for |
 |-----|-------|------------|
 | EDI-7 decelerator architecture | Hardware | Entry design |
-| COM-1 relay vs DTE | Comms | Partner & mass |
-| COM-4 daily data volume | Comms/Science | Storage & power |
-| PWR numbers | Avionics | Solar sizing |
+| COM-1 relay partner / descope freeze (baseline 3U in `docs/comms-link-v0.md`) | Comms | Partner & mass |
+| COM-4 closed link budget (v0 estimate ~1.8 MB/day in `comms-link.json`) | Comms/Science | Storage & power |
+| PWR / R-07 closure (AFN/LDMS measured watts + dusk SoC test per Issue #47) | Avionics/Science | Solar & battery sizing |
 | Inflation gas method | Hardware | Balloon BOM |
 | TRAJ ephemeris-based TOF/Δv | Mission | Launch broker talks |
 | PP category memo | Program | DNA tier |
@@ -251,6 +251,7 @@ Full VCRM (verification cross-reference) → add at CDR-lite.
 | Ver | Date | Notes |
 |-----|------|-------|
 | 0.9 | 2026-07-09 | Initial baseline from specs, mass budget, CONOPS, risks |
+| 0.9.1 | 2026-12-27 | Sync TRAJ-1 (2029 class / 2030–31 backup), Power v1 / R-07, Comms v0 baseline, and §16 TBD burn-down |
 | 1.0 | TBD | After PDR-lite; TBDs closed or waived |
 
 **Change control:** edit this file via PR; bump version when closing TBDs or changing REQ values.

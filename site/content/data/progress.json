@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-12-27",
   "headline": "Early-stage concept, documentation, and open collaboration — pre-hardware",
   "phase": "Pre-hardware / documentation",
   "next_engineering_milestone": "Gate 0: name a US delivery address and send the film order; then acid tests on balloon film + a 1.2 m helium ground balloon with basic telemetry",
@@ -75,6 +75,10 @@
     {
       "item": "Sensor suite baseline v0 + power v1 + CubeSat relay estimate",
       "evidence": "site/content/data/sensor-suite.json, power-budget.json, comms-link.json · /#relay"
+    },
+    {
+      "item": "Independent sensor-suite review + float-day power/mass closure trade (Issue #47; R-07 logged)",
+      "evidence": "research/notes/2026-12-16-sensor-suite-review.md, research/notes/2026-12-16-sensor-power-closure-trade.md"
     },
     {
       "item": "Gate 3 mock telemetry stream",

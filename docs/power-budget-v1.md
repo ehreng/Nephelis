@@ -13,7 +13,7 @@ v0 left generation and storage `null`. v1 fills them from the sensor baseline an
 | Mode | Avg load | Notes |
 |------|--------:|-------|
 | Cruise | **2.51 W** | Idle + sparse contacts |
-| Float day | **8.04 W** | Science + UHF windows + margin |
+| Float day | **8.04 W** | Science (2.94 W) + avionics/UHF/thermal/margin (5.10 W) |
 | Float night | **3.60 W** | Shed science; met + survival |
 | Entry + inflate | **10.5 W** | Short, battery-driven |
 
@@ -26,7 +26,7 @@ v0 left generation and storage `null`. v1 fills them from the sensor baseline an
 | Cruise body-mount peak | **12 W** | Entry stack |
 | Battery | **400 Wh** | 50% DoD. Night 55 h × 3.6 W ≈ 198 Wh usable |
 
-Day need: 8 W load + ~4 W to recharge the night (~198 Wh / 55 h / 0.85) ≈ **12 W**. Closes against ~14 W average with **thin margin**. Acid, packing, and pointing are the next knobs — not a prettier homepage.
+Day need: 8.04 W load + 4.24 W to recharge the night (`198 Wh / 55 h / 0.85`) = **12.28 W**. Closes against ~14 W average with **thin margin (+1.72 W)**. Usable battery is 200 Wh against a 198 Wh night, so only **2 Wh** remains at dusk on the v1 night load. Acid, packing, and pointing are the next knobs — not a prettier homepage.
 
 JPL IMM cells have been reported at 34 mW/cm² at 51.5 km in a lab spectrum. That is an **upper literature point**. This budget uses a more conservative ~200 W/m² electrical at 55 km.
 
@@ -37,4 +37,10 @@ JPL IMM cells have been reported at 34 mW/cm² at 51.5 km in a lab spectrum. Tha
 3. 4K cameras are burst (4% duty). Continuous video does not close power **or** the link.
 4. Polar patch area is a visual-lock item (bible) and a power item. Do not shrink it in art.
 
-`pnpm check:power` in `site/` recomputes averages and requires generation/storage once `version` is `1.x`.
+## Independent review caveat (Issue #47)
+
+The cited sensor review found published AFN operating power **40 W** and ORIGIN-class LDMS **36 W**, both above the 28 W solar peak and the v0 placeholders. v1 JSON loads stay unchanged. Average-power closure is not enough: a 40 W burst at dusk draws from the same 200 Wh usable pack that must then cover the night.
+
+**Provisional default (proposal, not a baseline change):** AFN 40 W at 5% day / 0% night, ORIGIN 36 W at 2% day, compact TLS kept, AFN and LDMS never simultaneous, high-power bursts only in the high-sun window. Estimated dayside demand ≈ 13.5 W against 14.0 W average generation. Ground-test AFN/LDMS watts and dusk state-of-charge before changing solar, battery, or the public instrument rows. Full arithmetic: [`research/notes/2026-12-16-sensor-power-closure-trade.md`](../research/notes/2026-12-16-sensor-power-closure-trade.md).
+
+`pnpm check:power` in `site/` recomputes averages, checks 1-to-1 parity with `sensor-suite.json` float-day loads, and requires generation/storage once `version` is `1.x`. `pnpm validate:content` checks derived sensor sums and gondola slice totals.

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-07-09T00:00:00.000Z",
+  "updated_at": "2026-12-27T00:00:00.000Z",
   "risks": [
     {
       "id": "R-01",
@@ -63,12 +63,12 @@
     },
     {
       "id": "R-07",
-      "title": "Sensor mass growth eats float margin",
+      "title": "Published-class sensor watts and mass threaten float-day closure",
       "category": "hardware",
-      "likelihood": "medium",
-      "impact": "medium",
+      "likelihood": "high",
+      "impact": "high",
       "status": "open",
-      "mitigation": "Hard mass caps in mass-budget.json; descope ladder documented",
+      "mitigation": "v0 JSON rows stay frozen. Issue #47 review: published AFN ~40 W and ORIGIN-class LDMS ~36 W / 11.6 kg do not close on the 28 W / 14 W-avg patch at v0 duties. Provisional default (not a baseline change): AFN 40 W at 5% day / 0% night, ORIGIN 36 W at 2% day, mutually exclusive, high-sun only, gondola held inside 40–55 kg. Ground-test AFN/LDMS watts, dusk battery SoC, and bus mass before Gate 4. Trade note: research/notes/2026-12-16-sensor-power-closure-trade.md.",
       "owner": "science"
     }
   ]

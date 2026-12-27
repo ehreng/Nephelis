@@ -102,7 +102,7 @@ Option P arithmetic:
 - Estimated burst RTE if AFN/LDMS run near average sun: **~0.4 W**
 - Estimated dayside demand: **~13.5 W** vs **14.0 W**
 
-Hours per 55 h day at those duties: AFN **2.75 h**, ORIGIN **1.10 h**. That is less observing time than v0, and it is the duty the current patch can actually feed.
+Hours per 55 h dayside slice at those duties: AFN **2.75 h**, ORIGIN **1.10 h**. That is less observing time than v0, and it is the duty the current patch can actually feed.
 
 ---
 
@@ -139,6 +139,6 @@ Until those tests, public `sensor-suite.json` instrument rows stay at v0. The on
 
 ## 5. Secondary hygiene (not blocking)
 
-- Polar patch: `0.25 m² × 200 W/m² = 50 W` raw vs `28 W` peak implies a **0.56** packing/curvature factor. Document it before any patch resize.
+- Polar patch: `0.25 m² × 200 W/m² = 50 W` nominal vs `28 W` peak gives an implied **0.56** residual ratio (`28 / 50`) whose split across cover, seams, and extra cloud derate is unmeasured (a `0.25 m²` cap on a Ø 6.6 m sphere has <1% curvature cosine loss). Measure and separate those losses before any patch resize.
 - Chemistry volume: AFN+TLS+MS `1.8 MB/day` vs `comms-link.json` `chem_day` `1.2 MB/day`. Lower published-class duties bring chemistry back toward the 1.2 MB slice. Align units (`kb` vs `kB`) in a later pass.
-- Camera 4% of the 55 h float day is 2.2 h powered, long for one still unless a window heater sits on that line. Power stays a placeholder until a datasheet with watts is cited.
+- Camera 4% of a 55 h dayside slice is 2.2 h powered, long for one still unless a window heater sits on that line. Power stays a placeholder until a datasheet with watts is cited.

@@ -1,7 +1,7 @@
 # Comms link v0 — CubeSat relay
 
 **Status:** Architecture estimate — **not** a closed link budget  
-**Date:** 2026-11-16  
+**Date:** 2026-12-27 (v0 numbers frozen from 2026-11-16; chemistry volume synced)  
 **Source of truth:** `site/content/data/comms-link.json`  
 **Public:** `/#relay`  
 **Tasks:** `comms-arch-review`, `cubesat-relay-baseline` (in progress)
@@ -51,6 +51,11 @@ Superior conjunction: days to weeks of little or no X-band. Both ends store.
 | 10 s 4K clip | 25 MB | **~7 h** | ~1.7 h | ~28 h |
 
 Queue: health → met → chemistry → 1080p stills → 4K stills → clips. Video is a closest-approach luxury. The unique science (30–90 d time-series) is the small packets, and those fit.
+
+## Chemistry volume & unit reconciliation
+
+- `sensor-suite.json` uses the schema key `data_kb_day_est` for **kilobytes per day (`kB/day`)**, matching `met_day = 0.15 MB` (`150 kB`) and queued camera output (`8000 kB` = `8 MB`, two 4K stills at `4.0 MB` each).
+- At v0 duties, AFN + TLS + MS sum to **1.8 MB/day** (`400 + 800 + 600 kB/day`) versus the **1.2 MB/day** `chem_day` typical downlink allocation above. Under the Issue #47 provisional Option P duties (AFN 5% day, ORIGIN-class LDMS 2% day; `research/notes/2026-12-16-sensor-power-closure-trade.md`), event-driven chemistry volume drops back toward the `1.2 MB/day` slice.
 
 ## What this is not
 

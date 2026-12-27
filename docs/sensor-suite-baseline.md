@@ -1,7 +1,7 @@
 # Sensor suite baseline v0.1
 
 **Status:** Architecture estimates — **not** selected flight hardware  
-**Date:** 2026-11-16  
+**Date:** 2026-12-27 (v0 instrument rows frozen from 2026-11-16; hygiene synced)  
 **Source of truth:** `site/content/data/sensor-suite.json`  
 **Task:** `sensor-suite-baseline` (closed at v0)  
 **Power:** `docs/power-budget-v1.md` · **Comms:** `docs/comms-link-v0.md`
@@ -21,7 +21,7 @@ The bay is the gondola. It is not a 1 kg pod.
 
 ## Instruments
 
-| ID | Class | g | W | Day duty | kb/day | TRL guess |
+| ID | Class | g | W | Day duty | kB/day | TRL guess |
 |----|-------|--:|--:|---------:|-------:|----------:|
 | `afn` | AFN-class nephelometer | 1800 | 4.0 | 25% | 400 | 6 |
 | `tls` | Compact TLS / MEMS gas | 1200 | 3.5 | 20% | 800 | 5 |
@@ -30,7 +30,7 @@ The bay is the gondola. It is not a 1 kg pod.
 | `cam_env` | Envelope 4K (up) | 350 | 2.5 | 4% | 8000 queued | 6 |
 | `cam_deck` | Deck 4K (out) | 350 | 2.5 | 4% | 8000 queued | 6 |
 
-TRL is a **class guess**, not a flight unit. Image kilobytes are produced; they sit behind science in the downlink queue (`comms-link.json`).
+TRL is a **class guess**, not a flight unit. The JSON key `data_kb_day_est` stores **kilobytes per day (`kB/day`)**, matching `comms-link.json` (`met_day = 0.15 MB`, two 4K stills = `8 MB` queued). Non-image science sums to `1950 kB/day` (`1800 kB/day` AFN+TLS+MS vs `1.2 MB/day` typical `chem_day` slice; Issue #47 Option P capped duties bring chemistry back toward `1.2 MB/day`). Image kilobytes sit behind science in the downlink queue (`comms-link.json`).
 
 Science day-average load = **2.94 W** (`1.00 + 0.70 + 0.64 + 0.40 + 0.10 + 0.10`). Full float-day bus (science + avionics + UHF + thermal + margin) = **8.04 W**. See power v1.
 
@@ -57,7 +57,7 @@ A cited review is in [`research/notes/2026-12-16-sensor-suite-review.md`](../res
 | `tls` | 1200 / 3.5 | Mini TLS 4.6 kg, 14 W avg (Seager et al. 2022); single-channel TLS 0.2–5 kg, 1–10 W (Webster et al. 2023) | OK only if scoped as single-channel compact TLS |
 | `ms` | 3500 / 8.0 | ORIGIN-VLF base 11.6 kg, 36 W (Ligterink et al. 2022, *Aerospace* 9:312) | Mass ~3.3× and power ~4.5× understated for ORIGIN-class |
 | `met` | 400 / 0.8 | VLF weather suite <100 g, <1 W (Seager et al. 2022) | Conservative; fine |
-| `cam_*` | 350 / 2.5 each | Space 4K camera 140–250 g incl. lens (Redwire ARGUS flysheet, 2023) | Mass conservative; power unverified |
+| `cam_*` | 350 / 2.5 each | Space 4K camera 140–250 g incl. lens (Redwire ARGUS flysheet, 2023) | Mass conservative; power unverified (4% of a 55 h dayside slice = 2.2 h powered — placeholder covering capture plus any window heater until a datasheet with watts is cited) |
 
 TRL values remain class guesses.
 

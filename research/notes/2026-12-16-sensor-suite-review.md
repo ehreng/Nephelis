@@ -83,7 +83,7 @@ The founder-facing default is in [`2026-12-16-sensor-power-closure-trade.md`](./
 5. **Met:** optional mass trim 400 g → ~100–200 g [S1]; TRL guess 7 → 6 if "class" means a Venus-cloud-qualified package.
 6. **Cameras:** mass can drop to ~250 g each incl. lens and window [S9]; power stays a placeholder until a datasheet with watts is cited.
 7. After any watt change: update `power-budget.json` float_day (and float_night AFN keep-alive) and run `cd site && pnpm validate:content && pnpm check:power`.
-8. **#86 addendum (2026-12-24):** published mini-TLS is 4.6 kg / 14 W average; VLF weather suite is 0.10 kg / 1 W; VLF imaging unit is 0.15 kg / 0.5 W. Camera 4% of the 55 h float day is 2.2 h powered, not a 24 h Earth-day minute count. Those published peaks still do not fit the 8 W bus, so public grams/watts stay architecture targets.
+8. **#86 addendum (2026-12-24):** published mini-TLS is 4.6 kg / 14 W average; VLF weather suite is 0.10 kg / 1 W; VLF imaging unit is 0.15 kg / 0.5 W. Camera 4% of a 55 h dayside slice is 2.2 h powered, not a 24 h Earth-day minute count. Those published peaks still do not fit the 8 W bus, so public grams/watts stay architecture targets.
 
 ## 6. Verification
 

@@ -448,8 +448,8 @@ function runDeterministicGates(writtenFiles: string[]): {
   }
 
   const validationCmd = SKIP_FULL_CI
-    ? "pnpm --dir site validate:content && pnpm --dir site exec tsc --noEmit"
-    : "pnpm --dir site validate:content && pnpm --dir site ci";
+    ? "pnpm --dir site run validate:content && pnpm --dir site exec tsc --noEmit"
+    : "pnpm --dir site run validate:content && pnpm --dir site run ci";
 
   try {
     const out = execSync(validationCmd, {
@@ -897,6 +897,7 @@ async function main() {
       console.warn(
         "  [gate:fail] Returning deterministic failure logs to Gemini..."
       );
+      console.warn(gate.logs);
       feedbackHistory = `Deterministic Validation Failed:\n${gate.logs}`;
       continue;
     }

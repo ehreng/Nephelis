@@ -8,16 +8,39 @@ import {
 } from '@/lib/stripe';
 import { addToAudience, notifyTeam, reserveInterestAutoReply, autoReply } from '@/lib/leads';
 import funding from '@/content/data/funding.json';
+import {
+  FIELD_LIMITS,
+  escapeHtml,
+  guardPublicForm,
+  normalizeEmail,
+  readJsonObject,
+  readRequiredString,
+} from '@/lib/security';
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = await readJsonObject(request);
+    if (!body) {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
+
+    const guard = await guardPublicForm(request, body, 'checkout');
+    if (!guard.ok) {
+      if (guard.silent) {
+        return NextResponse.json({ error: 'Checkout failed' }, { status: 400 });
+      }
+      const headers = guard.retryAfterSec
+        ? { 'Retry-After': String(guard.retryAfterSec) }
+        : undefined;
+      return NextResponse.json({ error: guard.error }, { status: guard.status, headers });
+    }
+
     const tier = (body.tier === 'dna' ? 'dna' : 'legacy') as TierId;
-    const name = String(body.name || '').trim();
-    const email = String(body.email || '').trim();
+    const name = readRequiredString(body.name, FIELD_LIMITS.name);
+    const email = normalizeEmail(body.email);
 
     if (!name || !email) {
-      return NextResponse.json({ error: 'Name and email are required' }, { status: 400 });
+      return NextResponse.json({ error: 'Valid name and email are required' }, { status: 400 });
     }
 
     const stripe = getStripe();
@@ -78,16 +101,18 @@ export async function POST(request: NextRequest) {
       tags: [tier === 'dna' ? 'tier2' : 'tier1', 'reserve-interest'],
     });
 
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
     await notifyTeam({
       fromKind: 'reserves',
       replyTo: email,
       subject: `Checkout started: ${tierConfig.name} — ${name}`,
       html: `
         <h2>Stripe Checkout Started</h2>
-        <p><strong>Tier:</strong> ${tierConfig.name}</p>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Session:</strong> ${session.id}</p>
+        <p><strong>Tier:</strong> ${escapeHtml(tierConfig.name)}</p>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
+        <p><strong>Session:</strong> ${escapeHtml(session.id)}</p>
       `,
       text: `Checkout started: ${tierConfig.name} / ${name} / ${email} / ${session.id}`,
     });
@@ -98,7 +123,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ url: session.url, id: session.id });
   } catch (err) {
     console.error('Checkout error:', err);
-    const message = err instanceof Error ? err.message : 'Checkout failed';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: 'Checkout failed' }, { status: 500 });
   }
 }

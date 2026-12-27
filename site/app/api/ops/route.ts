@@ -9,21 +9,27 @@ import {
   getTelemetry,
   getUpdates,
 } from '@/lib/content';
+import { bearerTokenFromHeader, timingSafeTokenEqual } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
+
+const NO_STORE = { 'Cache-Control': 'no-store' };
+
+function opsJson(body: unknown, status = 200) {
+  return NextResponse.json(body, { status, headers: NO_STORE });
+}
 
 function authorized(request: NextRequest) {
   const token = process.env.OPS_TOKEN;
   if (!token) return false;
-  const header = request.headers.get('authorization');
-  if (header === `Bearer ${token}`) return true;
-  const q = request.nextUrl.searchParams.get('token');
-  return q === token;
+  const provided = bearerTokenFromHeader(request.headers.get('authorization'));
+  if (!provided) return false;
+  return timingSafeTokenEqual(provided, token);
 }
 
 export async function GET(request: NextRequest) {
   if (!authorized(request)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return opsJson({ error: 'Unauthorized' }, 401);
   }
 
   try {
@@ -70,7 +76,7 @@ export async function GET(request: NextRequest) {
       return (now - new Date(touched).getTime()) / 86400000 > staleDays;
     });
 
-    return NextResponse.json({
+    return opsJson({
       generated_at: new Date().toISOString(),
       allocation,
       telemetry,
@@ -109,6 +115,6 @@ export async function GET(request: NextRequest) {
     });
   } catch (err) {
     console.error('Ops API error:', err);
-    return NextResponse.json({ error: 'Failed to load ops data' }, { status: 500 });
+    return opsJson({ error: 'Failed to load ops data' }, 500);
   }
 }

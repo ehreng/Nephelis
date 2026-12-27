@@ -1,9 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
+import HoneypotField from '@/components/HoneypotField';
+import TurnstileField from '@/components/TurnstileField';
 
 export default function SignupForm() {
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   async function handleSubmit(e: React.FormEvent) {
@@ -16,7 +20,7 @@ export default function SignupForm() {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, website, turnstileToken }),
       });
 
       const result = await res.json();
@@ -35,7 +39,8 @@ export default function SignupForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-md mx-auto">
+    <form onSubmit={handleSubmit} className="relative max-w-md mx-auto">
+      <HoneypotField value={website} onChange={setWebsite} />
       <div className="flex flex-col sm:flex-row gap-3">
         <input
           type="email"
@@ -43,6 +48,7 @@ export default function SignupForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="your@signal.earth"
           required
+          maxLength={254}
           className="flex-1 bg-black/60 border border-white/15 px-4 py-3 text-sm font-mono placeholder:text-gray-500 focus:outline-none focus:border-venus"
         />
         <button
@@ -53,6 +59,7 @@ export default function SignupForm() {
           {status === 'loading' ? 'JOINING...' : 'SUBSCRIBE'}
         </button>
       </div>
+      <TurnstileField onToken={setTurnstileToken} />
       {status === 'success' && (
         <p className="mt-2 text-xs text-venus text-center">Thanks — you're on the list. Expect signals from the clouds.</p>
       )}

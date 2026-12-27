@@ -6,6 +6,7 @@ import {
   notifyTeam,
   paidAutoReply,
 } from '@/lib/leads';
+import { escapeHtml } from '@/lib/security';
 import Stripe from 'stripe';
 
 export const runtime = 'nodejs';
@@ -58,12 +59,12 @@ export async function POST(request: NextRequest) {
           subject: `PAID: ${product} — ${name}`,
           html: `
             <h2>Payment Confirmed</h2>
-            <p><strong>Product:</strong> ${product}</p>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Tier:</strong> ${tier}</p>
-            <p><strong>Amount:</strong> ${session.amount_total != null ? (session.amount_total / 100).toFixed(2) : '?'} ${session.currency?.toUpperCase() || ''}</p>
-            <p><strong>Session:</strong> ${session.id}</p>
+            <p><strong>Product:</strong> ${escapeHtml(product)}</p>
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Tier:</strong> ${escapeHtml(tier)}</p>
+            <p><strong>Amount:</strong> ${session.amount_total != null ? (session.amount_total / 100).toFixed(2) : '?'} ${escapeHtml(session.currency?.toUpperCase() || '')}</p>
+            <p><strong>Session:</strong> ${escapeHtml(session.id)}</p>
             <p>Send integration kit / engraving confirmation.</p>
           `,
           text: `PAID ${product} / ${name} / ${email} / session ${session.id}`,

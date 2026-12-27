@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import HoneypotField from '@/components/HoneypotField';
+import TurnstileField from '@/components/TurnstileField';
 
 type TierKey = 'legacy' | 'dna';
 
@@ -14,6 +16,8 @@ export default function FundingTiers() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalType, setModalType] = useState<TierKey>('legacy');
   const [form, setForm] = useState({ name: '', email: '' });
+  const [website, setWebsite] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
@@ -41,6 +45,8 @@ export default function FundingTiers() {
     setModalType(type);
     setMode(pay ? 'pay' : 'interest');
     setForm({ name: '', email: '' });
+    setWebsite('');
+    setTurnstileToken('');
     setIsSubmitting(false);
     setSubmitted(false);
     setError('');
@@ -69,6 +75,8 @@ export default function FundingTiers() {
             name: form.name,
             email: form.email,
             tier: modalType,
+            website,
+            turnstileToken,
           }),
         });
         const result = await res.json();
@@ -89,6 +97,8 @@ export default function FundingTiers() {
           name: form.name,
           email: form.email,
           type: modalType === 'legacy' ? 'sponsor' : 'dna',
+          website,
+          turnstileToken,
         }),
       });
       const result = await res.json();
@@ -246,7 +256,8 @@ export default function FundingTiers() {
             </p>
 
             {!submitted ? (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="relative space-y-4">
+                <HoneypotField value={website} onChange={setWebsite} />
                 <div>
                   <label className="block text-xs font-mono text-venus uppercase mb-1 tracking-widest">
                     Callsign (Name)
@@ -254,6 +265,7 @@ export default function FundingTiers() {
                   <input
                     type="text"
                     required
+                    maxLength={120}
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="w-full bg-black border border-white/20 p-3 text-white focus:border-venus focus:outline-none font-mono"
@@ -266,11 +278,13 @@ export default function FundingTiers() {
                   <input
                     type="email"
                     required
+                    maxLength={254}
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full bg-black border border-white/20 p-3 text-white focus:border-venus focus:outline-none font-mono"
                   />
                 </div>
+                <TurnstileField onToken={setTurnstileToken} />
                 <button
                   type="submit"
                   disabled={isSubmitting}

@@ -57,3 +57,16 @@ Queue: health → met → chemistry → 1080p stills → 4K stills → clips. Vi
 - Not a CubeSat demo (later comms gate).
 - Not DSN time booked.
 - Not “high-bandwidth.” Typical return is **about two megabytes a day**.
+
+---
+
+## Independent review (2026-12-17)
+
+A cited review is in [`research/notes/2026-12-17-comms-link-review.md`](../research/notes/2026-12-17-comms-link-review.md). The numbers above and in `comms-link.json` are unchanged. Four items are flagged for founder review:
+
+| Topic | This doc / JSON | Cited check (DESCANSO 18, 2021; DSN 810-005; NASA TM-88516) |
+|-------|-----------------|-------------------------------------------------------------|
+| Typical / far X-band rate on a 34 m | 8 kbps / 2 kbps | MarCO HGA → 34 m ceiling ≈ **3.0 kbps at 1.0 AU** and **1.05 kbps at 1.7 AU**. 8 kbps at ~1 AU is the **70 m** figure |
+| Daily return, Earth leg, 34 m, same pass minutes | 9.6 / 1.8 / 0.3 MB | ≈ 10.1 / **0.68** / **0.16** MB |
+| Probe → relay UHF hop | "several megabytes a day" | 8 kbps × 3 × 8 min = **1.44 MB/day**. At close range this caps the return, so Earth is not always the bottleneck |
+| VEGA heritage | "balloon-to-orbiter UHF" | VEGA balloons transmitted **direct to Earth** at 1667.9 MHz, 1–4 bit/s, to 64–70 m antennas |

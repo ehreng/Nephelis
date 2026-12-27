@@ -1,6 +1,6 @@
 # Nephelis Industries — Metrics One-Pager
 
-_Auto-generated from `site/content/data/*` · 2026-12-06T03:36:29.241Z_  
+_Auto-generated from `site/content/data/*` · 2026-12-27T09:28:17.627Z_  
 **Do not hand-edit** — run `npx tsx automation/scripts/sync-metrics.ts` after data changes.
 
 ## Mission snapshot
@@ -139,6 +139,7 @@ _Paid counts come from Stripe at runtime; baseline is static marketing/pre-sales
 - **R-03** (high): Comms blackout / insufficient downlink
 - **R-04** (high): Launch path still open; schedule risk is structural
 - **R-05** (high): Cost blowout vs $500k all-in target
+- **R-07** (high): Published-class sensor watts and mass threaten float-day closure
 
 ## Pitch talking points
 

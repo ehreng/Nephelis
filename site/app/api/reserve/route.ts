@@ -5,13 +5,39 @@ import {
   notifyTeam,
   reserveInterestAutoReply,
 } from '@/lib/leads';
+import {
+  FIELD_LIMITS,
+  escapeHtml,
+  guardPublicForm,
+  normalizeEmail,
+  readJsonObject,
+  readRequiredString,
+} from '@/lib/security';
+
+const ALLOWED_TYPES = new Set(['sponsor', 'legacy', 'dna']);
 
 export async function POST(request: NextRequest) {
   try {
-    const { name, email, type } = await request.json();
+    const body = await readJsonObject(request);
+    if (!body) {
+      return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
 
-    if (!name || !email || !type) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    const guard = await guardPublicForm(request, body, 'reserve');
+    if (!guard.ok) {
+      if (guard.silent) return NextResponse.json({ success: true });
+      const headers = guard.retryAfterSec
+        ? { 'Retry-After': String(guard.retryAfterSec) }
+        : undefined;
+      return NextResponse.json({ error: guard.error }, { status: guard.status, headers });
+    }
+
+    const name = readRequiredString(body.name, FIELD_LIMITS.name);
+    const email = normalizeEmail(body.email);
+    const type = readRequiredString(body.type, FIELD_LIMITS.tier);
+
+    if (!name || !email || !type || !ALLOWED_TYPES.has(type)) {
+      return NextResponse.json({ error: 'Valid name, email, and tier are required' }, { status: 400 });
     }
 
     const tierLabel =
@@ -22,10 +48,12 @@ export async function POST(request: NextRequest) {
 
     await addToAudience({
       email,
-      firstName: String(name).split(' ')[0],
+      firstName: name.split(' ')[0],
       tags: [tag, 'reserve-interest'],
     });
 
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
     const team = await notifyTeam({
       fromKind: 'reserves',
       replyTo: email,
@@ -33,8 +61,8 @@ export async function POST(request: NextRequest) {
       html: `
         <h2>New Reserve Interest</h2>
         <p><strong>Tier:</strong> ${tierLabel}</p>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>Email:</strong> ${safeEmail}</p>
         <p><strong>Tag:</strong> ${tag}, reserve-interest</p>
         <p><strong>Submitted at:</strong> ${new Date().toISOString()}</p>
         <hr />

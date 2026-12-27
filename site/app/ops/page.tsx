@@ -34,8 +34,9 @@ export default function OpsPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`/api/ops?token=${encodeURIComponent(token)}`, {
+      const res = await fetch('/api/ops', {
         headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Unauthorized');
